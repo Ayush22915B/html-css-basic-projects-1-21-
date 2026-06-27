@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 21 | Futurist Landing</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ========== CURSOR DOT ========== -->
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">◈ FUTUR<span>IST</span></a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="#cta" class="nav-cta">Get Started →</a>
+                <button class="burger" id="burger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">◈ BUILT FOR SPEED</div>
+                <h1 class="hero-title">
+                    WE BUILD<br />
+                    <span>THINGS THAT</span>
+                    MOVE FAST
+                </h1>
+                <p class="hero-desc">
+                    Futurist design meets modern engineering. We craft digital experiences
+                    that push boundaries and redefine what's possible.
+                </p>
+                <div class="hero-actions">
+                    <a href="#cta" class="btn-primary">GET STARTED →</a>
+                    <a href="#how-it-works" class="btn-secondary">▶ WATCH DEMO</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="geo-shape">
+                    <div class="geo-inner"></div>
+                    <div class="geo-ring"></div>
+                    <div class="geo-ring-2"></div>
+                </div>
+                <div class="hero-stat-badge">
+                    <span class="stat-badge-number">98%</span>
+                    <span class="stat-badge-label">Uptime</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-diagonal"></div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <section class="marquee-section">
+        <div class="marquee-track" id="marqueeTrack">
+            <span>✦ TRUSTED BY</span>
+            <span>GOOGLE</span>
+            <span>✦</span>
+            <span>AMAZON</span>
+            <span>✦</span>
+            <span>META</span>
+            <span>✦</span>
+            <span>MICROSOFT</span>
+            <span>✦</span>
+            <span>NETFLIX</span>
+            <span>✦</span>
+            <span>SPOTIFY</span>
+            <span>✦</span>
+            <!-- Duplicate for seamless loop -->
+            <span>✦ TRUSTED BY</span>
+            <span>GOOGLE</span>
+            <span>✦</span>
+            <span>AMAZON</span>
+            <span>✦</span>
+            <span>META</span>
+            <span>✦</span>
+            <span>MICROSOFT</span>
+            <span>✦</span>
+            <span>NETFLIX</span>
+            <span>✦</span>
+            <span>SPOTIFY</span>
+            <span>✦</span>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">◈ FEATURES</span>
+                <h2 class="section-title">Built for <span>Performance</span></h2>
+                <p class="section-desc">Every component is optimized for speed, reliability, and scale.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Blazing Fast</h3>
+                    <p>Sub-millisecond response times with edge-optimized delivery.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure by Design</h3>
+                    <p>End-to-end encryption and zero-trust architecture built in.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Live dashboards with actionable insights at a glance.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Global Scale</h3>
+                    <p>Deployed across 50+ regions with automatic failover.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Precision Tools</h3>
+                    <p>Fine-tuned controls for exacting technical requirements.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered</h3>
+                    <p>Intelligent automation that learns and adapts to your workflow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS ========== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="98">0</span>
+                    <span class="stat-label">Uptime %</span>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="10000">0</span>
+                    <span class="stat-label">Users</span>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="49">0</span>
+                    <span class="stat-label">★ Rating</span>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="247">0</span>
+                    <span class="stat-label">Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">◈ PROCESS</span>
+                <h2 class="section-title">How It <span>Works</span></h2>
+                <p class="section-desc">Three steps to transform your digital presence.</p>
+            </div>
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-image step-img-1">
+                        <div class="step-placeholder">
+                            <span class="step-number">01</span>
+                            <span class="step-icon">📋</span>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <span class="step-label">STEP ONE</span>
+                        <h3>Discover &amp; Plan</h3>
+                        <p>We dive deep into your goals, audience, and technical requirements to build a comprehensive roadmap.</p>
+                    </div>
+                </div>
+                <div class="step reverse reveal">
+                    <div class="step-content">
+                        <span class="step-label">STEP TWO</span>
+                        <h3>Build &amp; Iterate</h3>
+                        <p>Rapid prototyping with continuous feedback loops. We ship early and iterate often.</p>
+                    </div>
+                    <div class="step-image step-img-2">
+                        <div class="step-placeholder">
+                            <span class="step-number">02</span>
+                            <span class="step-icon">⚙️</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="step reveal">
+                    <div class="step-image step-img-3">
+                        <div class="step-placeholder">
+                            <span class="step-number">03</span>
+                            <span class="step-icon">🚀</span>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <span class="step-label">STEP THREE</span>
+                        <h3>Launch &amp; Scale</h3>
+                        <p>Deploy with confidence and scale seamlessly as your user base grows.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">◈ TESTIMONIALS</span>
+                <h2 class="section-title">What Our <span>Clients</span> Say</h2>
+                <p class="section-desc">Real stories from real people who trust us.</p>
+            </div>
+            <div class="testimonial-scroll" id="testimonialScroll">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"This platform completely transformed how we operate. The speed is unmatched."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Sarah Chen</span>
+                            <span class="author-role">CTO, TechFlow</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Incredible attention to detail and performance. A game-changer for our team."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Marcus Rivera</span>
+                            <span class="author-role">VP Eng, CloudNine</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"The best investment we've made. Our metrics improved across the board."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Elena Vogt</span>
+                            <span class="author-role">CEO, Stellar Labs</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Five stars doesn't do it justice. This is the future of digital products."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">James Park</span>
+                            <span class="author-role">Product Lead, Orbit</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Support is phenomenal. They truly care about their customers' success."</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Amara Okafor</span>
+                            <span class="author-role">Director, Nexus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <button class="testimonial-btn" id="testPrev">‹</button>
+                <button class="testimonial-btn" id="testNext">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING ========== -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">◈ PRICING</span>
+                <h2 class="section-title">Choose Your <span>Plan</span></h2>
+                <p class="section-desc">Flexible options for every stage of growth.</p>
+            </div>
+            <div class="pricing-toggle-container">
+                <span class="toggle-label">Monthly</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="priceToggle" />
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">Annual <span class="save-badge">Save 20%</span></span>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card reveal">
+                    <h3>Starter</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="price-amount" data-monthly="29" data-annual="23">29</span>
+                        <span class="period">/mo</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>✓ 5 Projects</li>
+                        <li>✓ 10 GB Storage</li>
+                        <li>✓ Basic Support</li>
+                        <li>✗ Advanced Analytics</li>
+                        <li>✗ Custom Domain</li>
+                    </ul>
+                    <a href="#" class="price-btn">Get Started</a>
+                </div>
+                <div class="price-card featured reveal">
+                    <div class="featured-badge">★ MOST POPULAR</div>
+                    <h3>Professional</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="price-amount" data-monthly="79" data-annual="63">79</span>
+                        <span class="period">/mo</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>✓ Unlimited Projects</li>
+                        <li>✓ 50 GB Storage</li>
+                        <li>✓ Priority Support</li>
+                        <li>✓ Advanced Analytics</li>
+                        <li>✓ Custom Domain</li>
+                    </ul>
+                    <a href="#" class="price-btn featured-btn">Start Free Trial</a>
+                </div>
+                <div class="price-card reveal">
+                    <h3>Enterprise</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="price-amount" data-monthly="199" data-annual="159">199</span>
+                        <span class="period">/mo</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>✓ Unlimited Everything</li>
+                        <li>✓ 500 GB Storage</li>
+                        <li>✓ 24/7 Support</li>
+                        <li>✓ Dedicated Manager</li>
+                        <li>✓ Custom Integrations</li>
+                    </ul>
+                    <a href="#" class="price-btn">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA BANNER ========== -->
+    <section class="cta-banner" id="cta">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">Ready to <span>Move Fast?</span></h2>
+                <p class="cta-desc">Join thousands of teams already building the future.</p>
+                <a href="#" class="cta-btn">START BUILDING →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo">◈ FUTUR<span>IST</span></span>
+                    <p class="footer-desc">Building digital experiences that move fast and break nothing.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Integrations</a>
+                    <a href="#">Changelog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 FUTURIST — Built with purpose.</span>
+                <span class="footer-credit">✦ 100 Projects Challenge</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

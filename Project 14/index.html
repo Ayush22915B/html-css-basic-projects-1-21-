@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 14 | Coming Soon</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== AMBIENT GLOW ========== -->
+    <div class="ambient-glow"></div>
+    
+    <!-- ========== BIOLUMINESCENT PARTICLES ========== -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- ========== JELLYFISH ========== -->
+    <div class="jellyfish jellyfish-1">
+        <div class="jelly-bell"></div>
+        <div class="jelly-tentacles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+    <div class="jellyfish jellyfish-2">
+        <div class="jelly-bell"></div>
+        <div class="jelly-tentacles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+    <div class="jellyfish jellyfish-3">
+        <div class="jelly-bell"></div>
+        <div class="jelly-tentacles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+    
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main-container">
+        <!-- Title -->
+        <div class="title-wrapper">
+            <div class="title-decoration">≋</div>
+            <h1 class="title">
+                <span class="title-word">SURFACING</span>
+                <span class="title-space">&nbsp;</span>
+                <span class="title-word">SOON</span>
+            </h1>
+            <div class="title-underline">~~~~~~~~~~~~~~~~~~~~</div>
+        </div>
+        
+        <!-- Countdown Timer -->
+        <div class="countdown-container">
+            <div class="countdown-box">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">DAYS</div>
+            </div>
+            <div class="countdown-separator">≋</div>
+            <div class="countdown-box">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">HOURS</div>
+            </div>
+            <div class="countdown-separator">≋</div>
+            <div class="countdown-box">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">MIN</div>
+            </div>
+            <div class="countdown-separator">≋</div>
+            <div class="countdown-box">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">SEC</div>
+            </div>
+        </div>
+        
+        <!-- Description -->
+        <p class="description">
+            Something deep is coming to surface
+        </p>
+        
+        <!-- Email Signup -->
+        <div class="signup-container">
+            <div class="signup-wrapper">
+                <input type="email" class="signup-input" placeholder="Drop your email — we'll send a signal" />
+                <button class="signup-btn">
+                    <span>DIVE IN</span>
+                    <span class="btn-ripple"></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Social Links (Sonar Ping) -->
+        <div class="social-container">
+            <a href="#" class="social-btn sonar-ping">
+                <i class="fab fa-twitter"></i>
+                <span class="ping-ring"></span>
+            </a>
+            <a href="#" class="social-btn sonar-ping">
+                <i class="fab fa-instagram"></i>
+                <span class="ping-ring"></span>
+            </a>
+            <a href="#" class="social-btn sonar-ping">
+                <i class="fab fa-youtube"></i>
+                <span class="ping-ring"></span>
+            </a>
+            <a href="#" class="social-btn sonar-ping">
+                <i class="fab fa-github"></i>
+                <span class="ping-ring"></span>
+            </a>
+            <a href="#" class="social-btn sonar-ping">
+                <i class="fab fa-linkedin-in"></i>
+                <span class="ping-ring"></span>
+            </a>
+        </div>
+    </div>
+    
+    <!-- ========== WAVE DIVIDER ========== -->
+    <div class="wave-container">
+        <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,60 C300,120 600,0 900,60 C1050,90 1150,70 1200,60 L1200,120 L0,120 Z" />
+        </svg>
+        <svg class="wave wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,80 C200,40 400,100 600,80 C800,60 1000,100 1200,80 L1200,120 L0,120 Z" />
+        </svg>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 14: COMING SOON</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== COUNTDOWN TIMER ==========
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 30);
+        targetDate.setHours(23, 59, 59, 0);
+        
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+            
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const secEl = document.getElementById('seconds');
+            const oldSec = secEl.textContent;
+            const newSec = String(seconds).padStart(2, '0');
+            
+            if (oldSec !== newSec) {
+                secEl.classList.remove('flip');
+                void secEl.offsetWidth;
+                secEl.classList.add('flip');
+                setTimeout(() => secEl.classList.remove('flip'), 600);
+            }
+            
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = newSec;
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // ========== BIOLUMINESCENT PARTICLES ==========
+        const container = document.getElementById('particlesContainer');
+        const particleCount = 60;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = 2 + Math.random() * 6;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (4 + Math.random() * 6) + 's';
+            particle.style.opacity = 0.1 + Math.random() * 0.4;
+            container.appendChild(particle);
+        }
+        
+        // ========== MOUSE RIPPLE EFFECT ==========
+        document.addEventListener('mousemove', function(e) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple-effect';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.position = 'fixed';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.border = '2px solid rgba(0, 255, 209, 0.2)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '9999';
+            ripple.style.animation = 'rippleExpand 1s ease-out forwards';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 1000);
+        });
+        
+        // ========== EMAIL SIGNUP ==========
+        const signupBtn = document.querySelector('.signup-btn');
+        const signupInput = document.querySelector('.signup-input');
+        
+        signupBtn.addEventListener('click', function() {
+            const email = signupInput.value.trim();
+            if (email === '') {
+                signupInput.style.borderColor = '#FF4136';
+                signupInput.placeholder = '⚠️ WE NEED A SIGNAL!';
+                setTimeout(() => {
+                    signupInput.style.borderColor = 'rgba(0, 255, 209, 0.2)';
+                    signupInput.placeholder = 'Drop your email — we\'ll send a signal';
+                }, 2000);
+                return;
+            }
+            
+            const originalText = this.innerHTML;
+            this.innerHTML = '✓ SUBMERGED!';
+            this.style.background = '#00FFD1';
+            this.style.color = '#000D1A';
+            signupInput.value = '';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.background = '';
+                this.style.color = '';
+            }, 2500);
+        });
+        
+        signupInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                signupBtn.click();
+            }
+        });
+        
+        // ========== SONAR PING ANIMATION ==========
+        const socialBtns = document.querySelectorAll('.sonar-ping');
+        socialBtns.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                const ring = this.querySelector('.ping-ring');
+                ring.style.animation = 'none';
+                void ring.offsetWidth;
+                ring.style.animation = 'sonarPing 1.5s ease-out infinite';
+            });
+        });
+        
+        console.log('🌊 DEEP SEA COMING SOON PAGE ACTIVE!');
+        console.log('  Countdown target: ' + targetDate.toLocaleDateString());
+        console.log('  Particles: ' + particleCount + ' bioluminescent dots');
+        console.log('  Jellyfish: 3 drifting gracefully');
+    </script>
+    
+    <!-- ========== ADDITIONAL STYLES FOR RIPPLE ========== -->
+    <style>
+        @keyframes rippleExpand {
+            0% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(8);
+                opacity: 0;
+            }
+        }
+        
+        .ripple-effect {
+            border: 2px solid rgba(0, 255, 209, 0.2) !important;
+            border-radius: 50% !important;
+            pointer-events: none !important;
+            position: fixed !important;
+            z-index: 9999 !important;
+        }
+    </style>
+</body>
+</html>

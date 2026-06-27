@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 7 | FAQ Terminal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== TERMINAL WINDOW ========== -->
+    <div class="terminal-container">
+        <!-- Terminal Window Bar -->
+        <div class="terminal-bar">
+            <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="window-title">FAQ_DATABASE.exe</div>
+            <div class="window-actions">
+                <span class="action">─</span>
+                <span class="action">□</span>
+                <span class="action">✕</span>
+            </div>
+        </div>
+        
+        <!-- Terminal Body -->
+        <div class="terminal-body">
+            <!-- ASCII Header -->
+            <div class="ascii-header">
+                <span class="ascii-line">███████╗ █████╗  ██████╗</span>
+                <span class="ascii-line">██╔════╝██╔══██╗██╔═══██╗</span>
+                <span class="ascii-line">█████╗  ███████║██║   ██║</span>
+                <span class="ascii-line">██╔══╝  ██╔══██║██║▄▄ ██║</span>
+                <span class="ascii-line">██║     ██║  ██║╚██████╔╝</span>
+                <span class="ascii-line">╚═╝     ╚═╝  ╚═╝ ╚══▀▀═╝ </span>
+                <span class="ascii-sub">━━━ FREQUENTLY ASKED QUESTIONS ━━━</span>
+            </div>
+            
+            <!-- Command Prompt -->
+            <div class="command-prompt">
+                <span class="prompt-symbol">></span>
+                <span class="prompt-text">FAQ_DATABASE.exe --query=all</span>
+                <span class="cursor-blink">|</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- ========== FAQ ITEMS ========== -->
+            <div class="faq-list">
+                <!-- Item 1 -->
+                <div class="faq-item" data-line="01">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[01]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q01 —</span>
+                        <span class="q-text">How do I get started with your services?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">Getting started is simple! Just sign up for a free account, explore our documentation, and start building. We offer a 14-day free trial with full access to all features. Our onboarding team will guide you through the entire process.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="faq-item" data-line="02">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[02]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q02 —</span>
+                        <span class="q-text">What technologies do you specialize in?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">We specialize in full-stack development with expertise in HTML, CSS, JavaScript, React, Node.js, Python, and modern web technologies. Our team also has deep experience with databases, APIs, and cloud infrastructure.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="faq-item" data-line="03">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[03]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q03 —</span>
+                        <span class="q-text">How long does a typical project take?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">Project timelines vary based on complexity and scope. Simple websites can be delivered in 2-4 weeks, while more complex applications may take 2-6 months. We provide detailed timelines during the consultation phase.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="faq-item" data-line="04">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[04]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q04 —</span>
+                        <span class="q-text">Do you offer ongoing support and maintenance?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">Absolutely! We offer flexible support plans tailored to your needs. From basic maintenance to 24/7 emergency support, we ensure your applications run smoothly. All our plans include regular updates and security patches.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+                
+                <!-- Item 5 -->
+                <div class="faq-item" data-line="05">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[05]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q05 —</span>
+                        <span class="q-text">What is your pricing model?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">We offer flexible pricing options including hourly rates, project-based quotes, and retainer packages. Each engagement is customized based on your specific requirements. We provide transparent quotes with no hidden costs.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+                
+                <!-- Item 6 -->
+                <div class="faq-item" data-line="06">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[06]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q06 —</span>
+                        <span class="q-text">Do you work with startups?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">Yes! We love working with startups and have special packages designed for early-stage companies. We understand the unique challenges startups face and offer flexible, scalable solutions that grow with you.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+                
+                <!-- Item 7 -->
+                <div class="faq-item" data-line="07">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[07]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q07 —</span>
+                        <span class="q-text">How do you ensure quality and security?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">Quality and security are our top priorities. We follow industry best practices, conduct thorough testing, and implement security measures at every stage. Our code undergoes peer review and automated testing to ensure reliability.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+                
+                <!-- Item 8 -->
+                <div class="faq-item" data-line="08">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span class="line-number">[08]</span>
+                        <span class="q-prefix">></span>
+                        <span class="q-label">Q08 —</span>
+                        <span class="q-text">Can I see some of your previous work?</span>
+                        <span class="q-arrow">▶</span>
+                    </div>
+                    <div class="faq-answer">
+                        <span class="answer-prefix">>></span>
+                        <span class="answer-text">Certainly! We have an extensive portfolio showcasing projects across various industries. From e-commerce platforms to AI-powered applications, we've worked on diverse projects. Visit our portfolio section to see our work in action.</span>
+                        <span class="cursor-blink">|</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <span class="status-text">STATUS:</span>
+                <span class="status-count" id="statusCount">0/8</span>
+                <span class="status-label">ENTRIES EXPANDED</span>
+                <span class="status-cursor">|</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 7: FAQ ACCORDION</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        function toggleFAQ(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all other items
+            document.querySelectorAll('.faq-item').forEach(el => {
+                if (el !== item) {
+                    el.classList.remove('active');
+                }
+            });
+            
+            // Toggle current item
+            if (isActive) {
+                item.classList.remove('active');
+            } else {
+                item.classList.add('active');
+            }
+            
+            // Update status count
+            updateStatus();
+        }
+        
+        function updateStatus() {
+            const activeCount = document.querySelectorAll('.faq-item.active').length;
+            const total = document.querySelectorAll('.faq-item').length;
+            document.getElementById('statusCount').textContent = `${activeCount}/${total}`;
+        }
+        
+        // Boot sequence - items appear one by one
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.faq-item');
+            items.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                }, 100 + (index * 100));
+            });
+            
+            // Update status
+            updateStatus();
+        });
+    </script>
+</body>
+</html>

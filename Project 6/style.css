@@ -1,0 +1,520 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', serif;
+    background: #F5F0E8;
+    color: #2D2D2D;
+    min-height: 100vh;
+    padding: 2rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========== DIAGONAL LINE TEXTURE ========== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(26, 26, 46, 0.015) 20px,
+        rgba(26, 26, 46, 0.015) 21px
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========== PAGE NUMBER ========== */
+.page-number {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1A1A2E;
+    letter-spacing: 2px;
+    opacity: 0.3;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    border: 2px solid #1A1A2E;
+    background: #F5F0E8;
+}
+
+/* ========== HEADER ========== */
+header {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 1rem;
+}
+
+.header-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: #1A1A2E;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 0.5rem;
+}
+
+.header-underline {
+    width: 60%;
+    height: 4px;
+    background: #E63946;
+    margin: 0.5rem 0 1rem;
+}
+
+.header-sub {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    color: #5A5A6E;
+    font-style: italic;
+}
+
+/* ========== TESTIMONIALS GRID ========== */
+.testimonials-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: auto auto auto;
+    gap: 1.5rem;
+}
+
+/* ========== TESTIMONIAL CARD ========== */
+.testimonial-card {
+    background: #FFFFFF;
+    border: 3px solid #1A1A2E;
+    box-shadow: 8px 8px 0px #1A1A2E;
+    padding: 2rem;
+    position: relative;
+    transition: all 0.2s ease;
+    overflow: hidden;
+    opacity: 0;
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation-fill-mode: forwards;
+}
+
+/* ========== ENTRANCE ANIMATIONS ========== */
+.card-1 {
+    animation-name: slideFromLeft;
+    animation-delay: 0.1s;
+}
+.card-2 {
+    animation-name: slideFromRight;
+    animation-delay: 0.2s;
+}
+.card-3 {
+    animation-name: slideFromLeft;
+    animation-delay: 0.3s;
+}
+.card-4 {
+    animation-name: slideFromRight;
+    animation-delay: 0.4s;
+}
+.card-5 {
+    animation-name: slideFromLeft;
+    animation-delay: 0.5s;
+}
+.card-6 {
+    animation-name: slideFromRight;
+    animation-delay: 0.6s;
+}
+
+@keyframes slideFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ========== HOVER EFFECT ========== */
+.testimonial-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0px #E63946;
+    transition: all 0.2s ease;
+}
+
+/* ========== QUOTE MARK BACKGROUND ========== */
+.quote-mark {
+    position: absolute;
+    top: -0.5rem;
+    right: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 300px;
+    color: #E63946;
+    opacity: 0.06;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.quote-mark.small {
+    font-size: 150px;
+    top: -0.3rem;
+    right: 0.5rem;
+}
+
+/* ========== FEATURED RIBBON ========== */
+.featured-ribbon {
+    position: absolute;
+    top: 1.5rem;
+    right: -2.5rem;
+    background: #E63946;
+    color: #FFFFFF;
+    padding: 0.3rem 3rem;
+    transform: rotate(45deg);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    z-index: 2;
+    box-shadow: 0 2px 10px rgba(230, 57, 70, 0.2);
+}
+
+/* ========== CARD SIZES ========== */
+.card-large {
+    grid-column: span 2;
+}
+
+.card-small {
+    grid-column: span 1;
+}
+
+/* ========== GRID LAYOUT ========== */
+.card-1 { grid-row: 1; }
+.card-2 { grid-row: 1; grid-column: 3; }
+.card-3 { grid-row: 2; grid-column: 1; }
+.card-4 { grid-row: 2; grid-column: 2; }
+.card-5 { grid-row: 2; grid-column: 3; }
+.card-6 { grid-row: 3; grid-column: 1 / span 2; }
+
+/* ========== CARD CONTENT ========== */
+.card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.card-top.compact {
+    margin-bottom: 0.8rem;
+}
+
+/* ========== AVATAR ========== */
+.avatar-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar-square {
+    width: 60px;
+    height: 60px;
+    border: 3px solid #E63946;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #F5F0E8;
+}
+
+.avatar-square.small {
+    width: 50px;
+    height: 50px;
+}
+
+.avatar-emoji {
+    font-size: 2rem;
+}
+
+.avatar-square.small .avatar-emoji {
+    font-size: 1.5rem;
+}
+
+.avatar-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.avatar-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1A1A2E;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-small .avatar-name {
+    font-size: 0.8rem;
+}
+
+.avatar-role {
+    font-family: 'Lora', serif;
+    font-size: 0.8rem;
+    color: #E63946;
+    font-style: italic;
+}
+
+.card-small .avatar-role {
+    font-size: 0.7rem;
+}
+
+/* ========== QUOTE ========== */
+.testimonial-quote {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #2D2D2D;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.testimonial-quote.small {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.6rem;
+}
+
+/* ========== RATING STARS - HAND-DRAWN STYLE ========== */
+.rating-stars {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.rating-stars .star {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #1A1A2E;
+    text-decoration: underline;
+    text-decoration-color: #E63946;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.rating-stars.small .star {
+    font-size: 1rem;
+}
+
+/* ========== TESTIMONIAL UNDERLINE ========== */
+.testimonial-underline {
+    width: 80px;
+    height: 3px;
+    background: #E63946;
+    margin-top: 0.5rem;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding: 2rem 0 0;
+    text-align: center;
+    border-top: 2px solid #1A1A2E;
+    color: #5A5A6E;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-tag {
+    font-size: 0.7rem;
+    margin-top: 0.3rem;
+    color: #8A8A9E;
+    letter-spacing: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .header-content h1 {
+        font-size: 80px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+
+    .card-large {
+        grid-column: span 2;
+    }
+
+    .card-small {
+        grid-column: span 1;
+    }
+
+    .card-1 { grid-row: 1; }
+    .card-2 { grid-row: 2; grid-column: 1; }
+    .card-3 { grid-row: 2; grid-column: 2; }
+    .card-4 { grid-row: 3; grid-column: 1; }
+    .card-5 { grid-row: 3; grid-column: 2; }
+    .card-6 { grid-row: 4; }
+
+    .quote-mark {
+        font-size: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .page-number {
+        display: none;
+    }
+
+    .header-content h1 {
+        font-size: 60px;
+    }
+
+    .header-underline {
+        width: 80%;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .card-large {
+        grid-column: span 1;
+    }
+
+    .card-small {
+        grid-column: span 1;
+    }
+
+    .card-1 { grid-row: 1; }
+    .card-2 { grid-row: 2; }
+    .card-3 { grid-row: 3; }
+    .card-4 { grid-row: 4; }
+    .card-5 { grid-row: 5; }
+    .card-6 { grid-row: 6; }
+
+    .quote-mark {
+        font-size: 120px;
+    }
+
+    .quote-mark.small {
+        font-size: 100px;
+    }
+
+    .featured-ribbon {
+        font-size: 0.6rem;
+        padding: 0.2rem 2rem;
+        top: 1rem;
+        right: -2rem;
+    }
+
+    .testimonial-quote {
+        font-size: 1rem;
+    }
+
+    .testimonial-quote.small {
+        font-size: 0.85rem;
+    }
+
+    .testimonial-card {
+        box-shadow: 4px 4px 0px #1A1A2E;
+    }
+
+    .testimonial-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0px #E63946;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .testimonial-card {
+        padding: 1.5rem;
+    }
+
+    .avatar-square {
+        width: 45px;
+        height: 45px;
+    }
+
+    .avatar-square.small {
+        width: 40px;
+        height: 40px;
+    }
+
+    .avatar-emoji {
+        font-size: 1.5rem;
+    }
+
+    .avatar-square.small .avatar-emoji {
+        font-size: 1.2rem;
+    }
+
+    .avatar-name {
+        font-size: 0.7rem;
+    }
+
+    .card-small .avatar-name {
+        font-size: 0.65rem;
+    }
+
+    .avatar-role {
+        font-size: 0.65rem;
+    }
+
+    .quote-mark {
+        font-size: 80px;
+    }
+
+    .quote-mark.small {
+        font-size: 60px;
+    }
+
+    .rating-stars .star {
+        font-size: 0.9rem;
+    }
+}

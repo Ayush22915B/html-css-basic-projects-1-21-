@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 16 | Modal Popup</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== BAMBOO SHADOW PATTERN ========== -->
+    <div class="bamboo-shadow"></div>
+    
+    <!-- ========== TRIGGER BUTTONS ========== -->
+    <div class="trigger-container">
+        <h2>≡ 間  (MA)</h2>
+        <p class="subtitle">— the space between —</p>
+        <div class="button-group">
+            <button class="trigger-btn" data-modal="confirmation">Confirmation</button>
+            <button class="trigger-btn" data-modal="image">Image Lightbox</button>
+            <button class="trigger-btn" data-modal="form">Form Modal</button>
+            <button class="trigger-btn" data-modal="alert">Alert</button>
+        </div>
+    </div>
+    
+    <!-- ========== OVERLAY ========== -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- ========== MODAL: CONFIRMATION ========== -->
+    <div class="modal" id="modal-confirmation">
+        <div class="modal-inner">
+            <!-- Brush Header -->
+            <div class="brush-header"></div>
+            
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div class="header-left">
+                    <span class="header-jp">確認</span>
+                    <span class="header-en">CONFIRMATION</span>
+                </div>
+                <button class="modal-close" data-close>
+                    <span class="close-icon">✕</span>
+                </button>
+            </div>
+            
+            <div class="modal-divider"></div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="ink-splash"></div>
+                <div class="content-wrapper">
+                    <div class="red-seal-line"></div>
+                    <div class="content-text">
+                        <p class="body-text">Your message has been received with gratitude.</p>
+                        <p class="body-sub">This action cannot be undone. Are you certain you wish to proceed?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-divider light"></div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <div class="hanko-seal">印</div>
+                <div class="action-buttons">
+                    <button class="btn-ink btn-understand" data-close>承知 UNDERSTOOD</button>
+                    <button class="btn-ink btn-reconsider" data-close>再考 RECONSIDER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== MODAL: IMAGE LIGHTBOX ========== -->
+    <div class="modal" id="modal-image">
+        <div class="modal-inner lightbox">
+            <!-- Brush Header -->
+            <div class="brush-header"></div>
+            
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div class="header-left">
+                    <span class="header-jp">山水</span>
+                    <span class="header-en">LANDSCAPE</span>
+                </div>
+                <button class="modal-close" data-close>
+                    <span class="close-icon">✕</span>
+                </button>
+            </div>
+            
+            <div class="modal-divider"></div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body lightbox-body">
+                <div class="ink-splash-2"></div>
+                <div class="content-wrapper lightbox-content">
+                    <div class="red-seal-line"></div>
+                    <div class="image-placeholder">
+                        <div class="mountain-scene">
+                            <div class="mountain"></div>
+                            <div class="mountain-2"></div>
+                            <div class="sun-circle"></div>
+                            <div class="bird bird-1">〜</div>
+                            <div class="bird bird-2">〜</div>
+                        </div>
+                        <p class="image-caption">— 富士山 —</p>
+                    </div>
+                    <p class="body-text lightbox-text">A moment of stillness. The mountain speaks in silence.</p>
+                </div>
+            </div>
+            
+            <div class="modal-divider light"></div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <div class="hanko-seal">雅</div>
+                <div class="action-buttons">
+                    <button class="btn-ink btn-understand" data-close>承知 UNDERSTOOD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== MODAL: FORM ========== -->
+    <div class="modal" id="modal-form">
+        <div class="modal-inner">
+            <!-- Brush Header -->
+            <div class="brush-header"></div>
+            
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div class="header-left">
+                    <span class="header-jp">書簡</span>
+                    <span class="header-en">CORRESPONDENCE</span>
+                </div>
+                <button class="modal-close" data-close>
+                    <span class="close-icon">✕</span>
+                </button>
+            </div>
+            
+            <div class="modal-divider"></div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="ink-splash-3"></div>
+                <div class="content-wrapper">
+                    <div class="red-seal-line"></div>
+                    <div class="form-content">
+                        <p class="body-text">Leave your words — they will be carried by the wind.</p>
+                        <form class="modal-form" id="modalForm">
+                            <div class="form-group">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-input" placeholder="Your name..." />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-textarea" placeholder="Your message..." rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="form-submit">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-divider light"></div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <div class="hanko-seal">心</div>
+                <div class="action-buttons">
+                    <button class="btn-ink btn-reconsider" data-close>再考 RECONSIDER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== MODAL: ALERT ========== -->
+    <div class="modal" id="modal-alert">
+        <div class="modal-inner alert-modal">
+            <!-- Brush Header -->
+            <div class="brush-header"></div>
+            
+            <!-- Modal Header -->
+            <div class="modal-header alert-header">
+                <div class="header-left">
+                    <span class="header-jp">注意</span>
+                    <span class="header-en">ATTENTION</span>
+                </div>
+                <button class="modal-close" data-close>
+                    <span class="close-icon">✕</span>
+                </button>
+            </div>
+            
+            <div class="modal-divider"></div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body alert-body">
+                <div class="ink-splash-4"></div>
+                <div class="content-wrapper alert-content">
+                    <div class="red-seal-line"></div>
+                    <div class="alert-icon">⚠</div>
+                    <p class="body-text alert-text">The path ahead is uncertain. Proceed with awareness.</p>
+                    <p class="body-sub alert-sub">This is a gentle reminder to pause and reflect.</p>
+                </div>
+            </div>
+            
+            <div class="modal-divider light"></div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <div class="hanko-seal">慎</div>
+                <div class="action-buttons">
+                    <button class="btn-ink btn-understand" data-close>承知 UNDERSTOOD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 16: MODAL POPUP</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== DOM ELEMENTS ==========
+        const overlay = document.getElementById('overlay');
+        const modals = document.querySelectorAll('.modal');
+        const triggerBtns = document.querySelectorAll('.trigger-btn');
+        const closeBtns = document.querySelectorAll('[data-close]');
+        
+        let activeModal = null;
+        let closeTimeout = null;
+        
+        // ========== OPEN MODAL ==========
+        function openModal(modalId) {
+            // Close any open modal first
+            if (activeModal) {
+                closeModal(activeModal, () => {
+                    openModal(modalId);
+                });
+                return;
+            }
+            
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            activeModal = modal;
+            overlay.classList.add('active');
+            modal.classList.add('active');
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // ========== CLOSE MODAL ==========
+        function closeModal(modal, callback) {
+            if (!modal) {
+                modal = activeModal;
+            }
+            
+            if (!modal) return;
+            
+            // Apply dissolve animation
+            modal.classList.remove('active');
+            modal.classList.add('dissolving');
+            
+            if (closeTimeout) {
+                clearTimeout(closeTimeout);
+            }
+            
+            closeTimeout = setTimeout(() => {
+                modal.classList.remove('dissolving');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+                activeModal = null;
+                closeTimeout = null;
+                
+                if (callback) {
+                    callback();
+                }
+            }, 400);
+        }
+        
+        // ========== EVENT LISTENERS ==========
+        // Trigger buttons
+        triggerBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modalId = btn.dataset.modal;
+                openModal('modal-' + modalId);
+            });
+        });
+        
+        // Close buttons
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeModal();
+            });
+        });
+        
+        // Overlay click to close
+        overlay.addEventListener('click', () => {
+            closeModal();
+        });
+        
+        // ESC key to close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // ========== FORM SUBMISSION ==========
+        const modalForm = document.getElementById('modalForm');
+        if (modalForm) {
+            modalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = modalForm.querySelector('.form-submit');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = '✓ Sent';
+                submitBtn.style.background = '#4A6741';
+                submitBtn.style.color = '#F5F0E6';
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.style.color = '';
+                    closeModal();
+                }, 1500);
+            });
+        }
+        
+        // ========== BRUSH HEADER ANIMATION RE-TRIGGER ==========
+        // When modal opens, re-trigger brush animation
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                    const modal = mutation.target;
+                    if (modal.classList.contains('active')) {
+                        const brush = modal.querySelector('.brush-header');
+                        if (brush) {
+                            brush.style.animation = 'none';
+                            void brush.offsetWidth;
+                            brush.style.animation = 'brushDraw 0.8s ease 0.2s both';
+                        }
+                    }
+                }
+            });
+        });
+        
+        modals.forEach(modal => {
+            observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+        });
+        
+        console.log('🖌️ MODAL POPUP ACTIVE!');
+        console.log('  Wabi-Sabi Japanese Ink Painting style');
+        console.log('  4 modal variants: confirmation, image, form, alert');
+        console.log('  Click any trigger button to open a modal');
+        console.log('  Press ESC or click overlay to close');
+    </script>
+</body>
+</html>

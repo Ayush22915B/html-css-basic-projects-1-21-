@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 3 | Hero Section with CTA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+        <!-- Animated background shapes -->
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <!-- Badge -->
+                <div class="badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    Class of 2030 · New Delhi, India
+                </div>
+                
+                <!-- Main Heading -->
+                <h1>
+                    <span class="greeting">Hello, I'm</span><br />
+                    <span class="name">Ayush Kumar</span>
+                </h1>
+                
+                <!-- Subtitle -->
+                <p class="subtitle">
+                    <i class="fas fa-code"></i> First-Year Student
+                </p>
+                
+                <!-- Description -->
+                <p class="description">
+                    Aspiring Full-Stack Developer and first-year student. 
+                    Currently building my foundation in HTML, CSS, and modern web development 
+                    through hands-on project work. I am passionate about learning how to turn 
+                    ideas into functional, user-friendly digital experiences and am eager to 
+                    grow my skills in both frontend and backend technologies.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="cta-group">
+                    <a href="#projects" class="btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Explore My Work
+                        <span class="btn-glow"></span>
+                    </a>
+                    <a href="#contact" class="btn-secondary">
+                        <i class="fas fa-comment"></i>
+                        Let's Talk
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Projects Built</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Hours of Code</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">3</span>
+                        <span class="stat-label">Tech Stacks</span>
+                    </div>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="social-links">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h3>Ayush Kumar</h3>
+                    <p>Full-Stack Developer <span>in training</span></p>
+                    <div class="card-skills">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JS</span>
+                        <span>React</span>
+                    </div>
+                    <div class="card-status">
+                        <span class="status-dot"></span>
+                        Available for projects
+                    </div>
+                </div>
+                
+                <!-- Floating elements -->
+                <div class="floating-element float-1">
+                    <i class="fab fa-html5"></i>
+                </div>
+                <div class="floating-element float-2">
+                    <i class="fab fa-css3-alt"></i>
+                </div>
+                <div class="floating-element float-3">
+                    <i class="fab fa-js"></i>
+                </div>
+                <div class="floating-element float-4">
+                    <i class="fab fa-react"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== DUMMY CONTENT FOR SCROLLING ========== -->
+    <section class="dummy-content" id="projects">
+        <div class="dummy-container">
+            <h2>Projects Section</h2>
+            <p>Scroll down to see the hero section in action.</p>
+            <div class="dummy-grid">
+                <div class="dummy-card">Project 1</div>
+                <div class="dummy-card">Project 2</div>
+                <div class="dummy-card">Project 3</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="dummy-content" id="contact" style="background: rgba(255, 107, 53, 0.03);">
+        <div class="dummy-container">
+            <h2>Contact Section</h2>
+            <p>Get in touch with Ayush Kumar</p>
+            <div class="dummy-grid">
+                <div class="dummy-card"><i class="fas fa-envelope"></i> ayush@email.com</div>
+                <div class="dummy-card"><i class="fas fa-phone"></i> +91 98765 43210</div>
+                <div class="dummy-card"><i class="fas fa-map-marker-alt"></i> New Delhi, India</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>&copy; 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.6;">
+            <i class="fas fa-code"></i> Project 3: Hero Section with CTA
+        </p>
+    </footer>
+</body>
+</html>

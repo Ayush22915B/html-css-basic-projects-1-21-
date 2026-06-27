@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 18 | Breadcrumb Navigation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== MAP GRID BACKGROUND ========== -->
+    <div class="map-grid"></div>
+    
+    <!-- ========== COMPASS ROSE ========== -->
+    <div class="compass-rose">
+        <span class="compass-n">N</span>
+        <span class="compass-s">S</span>
+        <span class="compass-e">E</span>
+        <span class="compass-w">W</span>
+        <div class="compass-center">✦</div>
+    </div>
+    
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container">
+        
+        <!-- ========== HEADER ========== -->
+        <header>
+            <div class="header-content">
+                <span class="header-badge">✦ NAVIGATION</span>
+                <h1>Breadcrumb<br />Trails</h1>
+                <div class="header-line"></div>
+                <p class="header-sub">Cartographic Explorer · 2026</p>
+            </div>
+        </header>
+        
+        <!-- ========== BREADCRUMB VARIANTS ========== -->
+        <section class="variants-section">
+            
+            <!-- ===== VARIANT 1: STANDARD MAP TRAIL ===== -->
+            <div class="variant-block">
+                <div class="variant-header">
+                    <span class="variant-number">01</span>
+                    <span class="variant-name">STANDARD TRAIL</span>
+                    <span class="variant-line"></span>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <nav class="breadcrumb breadcrumb-trail" aria-label="Breadcrumb">
+                        <ol class="breadcrumb-list">
+                            <li class="crumb">
+                                <span class="crumb-icon">✦</span>
+                                <a href="#">Home</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◈</span>
+                                <a href="#">Explorations</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◉</span>
+                                <a href="#">Continents</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◎</span>
+                                <a href="#">Asia</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb active" aria-current="page">
+                                <span class="crumb-icon">●</span>
+                                <span class="crumb-active-text">Himalayas</span>
+                                <span class="wax-seal"></span>
+                            </li>
+                        </ol>
+                    </nav>
+                    <div class="trail-connector"></div>
+                </div>
+                <div class="variant-spec">
+                    <span class="spec-tag">✦ map trail arrows</span>
+                    <span class="spec-tag">◈ compass icons</span>
+                    <span class="spec-tag">● wax seal active</span>
+                </div>
+            </div>
+            
+            <!-- ===== VARIANT 2: COMPACT MAP ===== -->
+            <div class="variant-block">
+                <div class="variant-header">
+                    <span class="variant-number">02</span>
+                    <span class="variant-name">COMPACT MAP</span>
+                    <span class="variant-line"></span>
+                </div>
+                <div class="breadcrumb-wrapper compact">
+                    <nav class="breadcrumb breadcrumb-compact" aria-label="Breadcrumb">
+                        <ol class="breadcrumb-list">
+                            <li class="crumb">
+                                <span class="crumb-icon">✦</span>
+                                <a href="#">Home</a>
+                            </li>
+                            <li class="crumb-separator">→</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◈</span>
+                                <a href="#">Library</a>
+                            </li>
+                            <li class="crumb-separator">→</li>
+                            <li class="crumb active" aria-current="page">
+                                <span class="crumb-icon">●</span>
+                                <span class="crumb-active-text">Atlas</span>
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="variant-spec">
+                    <span class="spec-tag">→ compact arrows</span>
+                    <span class="spec-tag">✦ minimal</span>
+                </div>
+            </div>
+            
+            <!-- ===== VARIANT 3: WITH PAGE TITLE ===== -->
+            <div class="variant-block">
+                <div class="variant-header">
+                    <span class="variant-number">03</span>
+                    <span class="variant-name">WITH PAGE TITLE</span>
+                    <span class="variant-line"></span>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <nav class="breadcrumb breadcrumb-title" aria-label="Breadcrumb">
+                        <ol class="breadcrumb-list">
+                            <li class="crumb">
+                                <span class="crumb-icon">✦</span>
+                                <a href="#">Home</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◈</span>
+                                <a href="#">Journal</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb active" aria-current="page">
+                                <span class="crumb-icon">●</span>
+                                <span class="crumb-active-text">Latest Entry</span>
+                            </li>
+                        </ol>
+                    </nav>
+                    <div class="page-title-section">
+                        <h2 class="page-title">The Lost Valley</h2>
+                        <p class="page-subtitle">A cartographer's account of the hidden valley</p>
+                        <div class="page-decoration">~ ~ ~</div>
+                    </div>
+                </div>
+                <div class="variant-spec">
+                    <span class="spec-tag">✦ page title display</span>
+                    <span class="spec-tag">◈ journal style</span>
+                </div>
+            </div>
+            
+            <!-- ===== VARIANT 4: MOBILE COLLAPSIBLE ===== -->
+            <div class="variant-block">
+                <div class="variant-header">
+                    <span class="variant-number">04</span>
+                    <span class="variant-name">MOBILE COLLAPSIBLE</span>
+                    <span class="variant-line"></span>
+                </div>
+                <div class="breadcrumb-wrapper">
+                    <nav class="breadcrumb breadcrumb-mobile" aria-label="Breadcrumb">
+                        <button class="mobile-toggle" id="mobileToggle">
+                            <span class="toggle-icon">☰</span>
+                            <span class="toggle-label">Show trail</span>
+                        </button>
+                        <ol class="breadcrumb-list mobile-collapsible" id="mobileList">
+                            <li class="crumb">
+                                <span class="crumb-icon">✦</span>
+                                <a href="#">Home</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◈</span>
+                                <a href="#">World</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◉</span>
+                                <a href="#">Oceans</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb">
+                                <span class="crumb-icon">◎</span>
+                                <a href="#">Pacific</a>
+                            </li>
+                            <li class="crumb-separator">──►</li>
+                            <li class="crumb active" aria-current="page">
+                                <span class="crumb-icon">●</span>
+                                <span class="crumb-active-text">Deep Sea</span>
+                            </li>
+                        </ol>
+                    </nav>
+                    <div class="mobile-indicator">
+                        <span class="indicator-dots">✦ ... ●</span>
+                        <span class="indicator-label">Deep Sea</span>
+                    </div>
+                </div>
+                <div class="variant-spec">
+                    <span class="spec-tag">☰ collapsible</span>
+                    <span class="spec-tag">✦ ... ● indicator</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== FOOTER ========== -->
+        <footer>
+            <span class="footer-left">© 2026 · AYUSH KUMAR</span>
+            <span class="footer-center">CARTOGRAPHIC EXPLORER · BREADCRUMB STUDY</span>
+            <span class="footer-right">✦ NAVIGATION</span>
+        </footer>
+    </div>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== MOBILE TOGGLE ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileList = document.getElementById('mobileList');
+        let isMobileOpen = false;
+        
+        if (mobileToggle && mobileList) {
+            mobileToggle.addEventListener('click', function() {
+                isMobileOpen = !isMobileOpen;
+                mobileList.classList.toggle('open');
+                this.querySelector('.toggle-label').textContent = 
+                    isMobileOpen ? 'Hide trail' : 'Show trail';
+                this.querySelector('.toggle-icon').textContent = 
+                    isMobileOpen ? '✕' : '☰';
+            });
+        }
+        
+        // ========== COMPASS ROSE ROTATION ==========
+        const compass = document.querySelector('.compass-rose');
+        let rotation = 0;
+        
+        setInterval(() => {
+            rotation += 0.3;
+            if (compass) {
+                compass.style.transform = `rotate(${rotation}deg)`;
+            }
+        }, 50);
+        
+        // ========== TRAIL DRAW ANIMATION ==========
+        // Add delay to each trail item
+        document.querySelectorAll('.breadcrumb-list .crumb').forEach((crumb, index) => {
+            crumb.style.setProperty('--crumb-delay', index * 0.15 + 's');
+        });
+        
+        console.log('🧭 BREADCRUMB NAVIGATION ACTIVE!');
+        console.log('  Cartographic Explorer style');
+        console.log('  4 variants: standard, compact, title, mobile');
+        console.log('  Compass rose rotates slowly');
+    </script>
+</body>
+</html>

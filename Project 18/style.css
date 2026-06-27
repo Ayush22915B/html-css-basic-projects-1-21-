@@ -1,0 +1,706 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: #F2E8C9;
+    color: #3B2506;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ========== MAP GRID BACKGROUND ========== */
+.map-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: 
+        linear-gradient(rgba(139, 105, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 105, 20, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.map-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(139, 105, 20, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 105, 20, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* ========== COMPASS ROSE ========== */
+.compass-rose {
+    position: fixed;
+    bottom: 3rem;
+    right: 3rem;
+    width: 80px;
+    height: 80px;
+    z-index: 10;
+    transform-origin: center;
+    pointer-events: none;
+    opacity: 0.15;
+}
+
+.compass-rose span {
+    position: absolute;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.7rem;
+    color: #8B6914;
+}
+
+.compass-n { top: 0; left: 50%; transform: translateX(-50%); }
+.compass-s { bottom: 0; left: 50%; transform: translateX(-50%); }
+.compass-e { right: 0; top: 50%; transform: translateY(-50%); }
+.compass-w { left: 0; top: 50%; transform: translateY(-50%); }
+
+.compass-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    color: #C0392B;
+}
+
+.compass-rose::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(139, 105, 20, 0.1);
+    border-radius: 50%;
+}
+
+.compass-rose::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(139, 105, 20, 0.05);
+    border-radius: 50%;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    background: rgba(242, 232, 201, 0.6);
+    padding: 2rem 3rem;
+    border: 1px solid rgba(181, 153, 106, 0.2);
+}
+
+/* ========== HEADER ========== */
+header {
+    padding-bottom: 2rem;
+    border-bottom: 2px solid rgba(59, 37, 6, 0.1);
+    margin-bottom: 2.5rem;
+}
+
+.header-content {
+    text-align: center;
+}
+
+.header-badge {
+    display: inline-block;
+    font-family: 'IM Fell English', serif;
+    font-size: 0.7rem;
+    color: #C0392B;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: 1px solid rgba(192, 57, 43, 0.2);
+    padding: 0.2rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #3B2506;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.header-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, #8B6914, #C0392B);
+    margin: 0.5rem auto;
+}
+
+.header-sub {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #8B6914;
+    letter-spacing: 2px;
+}
+
+/* ========== VARIANTS SECTION ========== */
+.variants-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.variant-block {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(181, 153, 106, 0.15);
+    position: relative;
+}
+
+.variant-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.variant-number {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.7rem;
+    color: #C0392B;
+    font-weight: 400;
+    min-width: 30px;
+}
+
+.variant-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #3B2506;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.variant-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(181, 153, 106, 0.3), transparent);
+}
+
+/* ========== BREADCRUMB WRAPPER ========== */
+.breadcrumb-wrapper {
+    padding: 1rem 0.5rem;
+    position: relative;
+}
+
+/* ========== BREADCRUMB BASE ========== */
+.breadcrumb {
+    font-family: 'Playfair Display', serif;
+}
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+    color: #8B6914;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    animation: pinDrop 0.5s ease forwards;
+    animation-delay: var(--crumb-delay, 0s);
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+@keyframes pinDrop {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    70% {
+        transform: translateY(4px);
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+}
+
+.crumb a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.crumb a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #C0392B;
+    transition: width 0.3s ease;
+}
+
+.crumb a:hover::after {
+    width: 100%;
+}
+
+.crumb:hover {
+    background: rgba(192, 57, 43, 0.05);
+    border-radius: 2px;
+    opacity: 1;
+}
+
+.crumb-icon {
+    font-size: 0.6rem;
+    color: #8B6914;
+}
+
+/* Active crumb */
+.crumb.active {
+    opacity: 1;
+    color: #1A3A2A;
+    font-weight: 700;
+    position: relative;
+    padding-right: 1.8rem;
+}
+
+.crumb.active .crumb-icon {
+    color: #C0392B;
+}
+
+.crumb-active-text {
+    position: relative;
+}
+
+/* Wax seal on active */
+.wax-seal {
+    position: absolute;
+    right: -0.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #C0392B;
+    border: 1px solid #8B1A1A;
+    box-shadow: 0 2px 6px rgba(192, 57, 43, 0.2);
+}
+
+.wax-seal::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.4rem;
+    color: #F2E8C9;
+}
+
+/* Separator */
+.crumb-separator {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.7rem;
+    color: #B5996A;
+    padding: 0 0.2rem;
+    opacity: 0.5;
+}
+
+/* ========== TRAIL CONNECTOR ========== */
+.trail-connector {
+    margin-top: 0.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, #8B6914, #C0392B);
+    animation: trailDraw 1s ease forwards;
+    width: 0;
+}
+
+@keyframes trailDraw {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* ========== VARIANT: COMPACT ========== */
+.breadcrumb-compact .crumb {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.4rem;
+}
+
+.breadcrumb-compact .crumb-separator {
+    font-size: 0.6rem;
+}
+
+/* ========== VARIANT: WITH PAGE TITLE ========== */
+.page-title-section {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(181, 153, 106, 0.15);
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #3B2506;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.page-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #8B6914;
+    margin-top: 0.2rem;
+}
+
+.page-decoration {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.7rem;
+    color: #B5996A;
+    margin-top: 0.5rem;
+    letter-spacing: 4px;
+}
+
+/* ========== VARIANT: MOBILE ========== */
+.mobile-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid rgba(181, 153, 106, 0.2);
+    padding: 0.4rem 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: #3B2506;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mobile-toggle:hover {
+    background: rgba(192, 57, 43, 0.05);
+    border-color: rgba(192, 57, 43, 0.2);
+}
+
+.toggle-icon {
+    font-size: 0.8rem;
+}
+
+.mobile-indicator {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: #8B6914;
+}
+
+.indicator-dots {
+    color: #C0392B;
+    letter-spacing: 2px;
+}
+
+.indicator-label {
+    font-weight: 600;
+    color: #1A3A2A;
+}
+
+/* ========== SPEC TAGS ========== */
+.variant-spec {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(181, 153, 106, 0.1);
+}
+
+.spec-tag {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.6rem;
+    font-style: italic;
+    color: #B5996A;
+    letter-spacing: 1px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(181, 153, 106, 0.15);
+}
+
+footer span {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.55rem;
+    color: #B5996A;
+    letter-spacing: 1px;
+}
+
+.footer-center {
+    text-align: center;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .header-content h1 {
+        font-size: 3rem;
+    }
+
+    .page-title {
+        font-size: 2.8rem;
+    }
+
+    .compass-rose {
+        width: 60px;
+        height: 60px;
+        bottom: 2rem;
+        right: 2rem;
+    }
+
+    .compass-rose::before {
+        width: 45px;
+        height: 45px;
+    }
+
+    .compass-rose::after {
+        width: 30px;
+        height: 30px;
+    }
+
+    .compass-rose span {
+        font-size: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .header-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .breadcrumb-wrapper {
+        padding: 0.5rem 0;
+    }
+
+    .crumb {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
+    }
+
+    .crumb-separator {
+        font-size: 0.5rem;
+        padding: 0 0.1rem;
+    }
+
+    .wax-seal {
+        width: 10px;
+        height: 10px;
+        right: -0.1rem;
+    }
+
+    .wax-seal::after {
+        font-size: 0.3rem;
+    }
+
+    .page-title {
+        font-size: 2.2rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.75rem;
+    }
+
+    .compass-rose {
+        width: 45px;
+        height: 45px;
+        bottom: 1rem;
+        right: 1rem;
+        opacity: 0.1;
+    }
+
+    .compass-rose::before {
+        width: 35px;
+        height: 35px;
+    }
+
+    .compass-rose::after {
+        width: 25px;
+        height: 25px;
+    }
+
+    .compass-rose span {
+        font-size: 0.4rem;
+    }
+
+    .compass-center {
+        font-size: 0.8rem;
+    }
+
+    /* Mobile collapse */
+    .breadcrumb-mobile .mobile-toggle {
+        display: inline-flex;
+    }
+
+    .breadcrumb-mobile .mobile-collapsible {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+        padding-top: 0.5rem;
+    }
+
+    .breadcrumb-mobile .mobile-collapsible.open {
+        display: flex;
+    }
+
+    .breadcrumb-mobile .crumb-separator {
+        display: none;
+    }
+
+    .breadcrumb-mobile .crumb {
+        padding-left: 0.8rem;
+        border-left: 2px solid rgba(181, 153, 106, 0.15);
+    }
+
+    .breadcrumb-mobile .crumb:first-child {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .breadcrumb-mobile .mobile-indicator {
+        display: flex;
+    }
+
+    .variant-spec {
+        gap: 0.5rem;
+    }
+
+    .spec-tag {
+        font-size: 0.5rem;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+    }
+
+    footer span {
+        font-size: 0.45rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content h1 {
+        font-size: 2rem;
+    }
+
+    .header-badge {
+        font-size: 0.5rem;
+        padding: 0.15rem 0.8rem;
+    }
+
+    .header-sub {
+        font-size: 0.6rem;
+    }
+
+    .variant-block {
+        padding: 1rem;
+    }
+
+    .variant-header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .variant-number {
+        font-size: 0.6rem;
+        min-width: 20px;
+    }
+
+    .variant-name {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+    }
+
+    .crumb {
+        font-size: 0.6rem;
+        padding: 0.15rem 0.3rem;
+    }
+
+    .crumb-icon {
+        font-size: 0.5rem;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .mobile-toggle {
+        font-size: 0.65rem;
+        padding: 0.3rem 0.8rem;
+    }
+
+    .mobile-indicator {
+        font-size: 0.65rem;
+    }
+
+    .breadcrumb-mobile .crumb {
+        padding-left: 0.5rem;
+    }
+
+    .container {
+        padding: 0.8rem;
+    }
+}

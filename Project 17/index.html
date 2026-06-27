@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 17 | Tooltip System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container">
+        
+        <!-- ========== HEADER ========== -->
+        <header>
+            <div class="header-left">
+                <span class="header-number">01</span>
+                <span class="header-label">TOOLTIP SYSTEM</span>
+            </div>
+            <div class="header-center">
+                <h1>DESIGN SPECIFICATION</h1>
+                <div class="header-line"></div>
+                <p class="header-sub">Swiss Functional · Dieter Rams Inspired · 2026</p>
+            </div>
+            <div class="header-right">
+                <span class="header-spec">v.2.0</span>
+                <span class="header-spec">SPEC</span>
+            </div>
+        </header>
+        
+        <!-- ========== TOOLTIP DIRECTIONS ========== -->
+        <section class="directions-section">
+            <div class="directions-diagram">
+                <div class="direction-label top">TOP</div>
+                <div class="direction-label left">LEFT</div>
+                <div class="center-target">
+                    <span class="target-dot">●</span>
+                    <span class="target-label">TARGET</span>
+                </div>
+                <div class="direction-label right">RIGHT</div>
+                <div class="direction-label bottom">BOTTOM</div>
+            </div>
+        </section>
+        
+        <!-- ========== TOOLTIP VARIANTS ========== -->
+        <section class="variants-section">
+            <div class="section-label">
+                <span class="label-number">02</span>
+                <span class="label-text">VARIANTS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="variants-grid">
+                <!-- Default -->
+                <div class="variant-item">
+                    <div class="variant-target" data-tooltip="default" data-position="top">
+                        <span class="variant-label">DEFAULT</span>
+                    </div>
+                    <div class="variant-spec">
+                        <span class="spec-color">#161616</span>
+                        <span class="spec-arrow">▲</span>
+                        <span class="spec-size">12px · 0.5</span>
+                    </div>
+                </div>
+                
+                <!-- Success -->
+                <div class="variant-item">
+                    <div class="variant-target" data-tooltip="success" data-position="top">
+                        <span class="variant-label">SUCCESS</span>
+                    </div>
+                    <div class="variant-spec">
+                        <span class="spec-color">#1A3EBF</span>
+                        <span class="spec-arrow">▲</span>
+                        <span class="spec-size">12px · 0.5</span>
+                    </div>
+                </div>
+                
+                <!-- Warning -->
+                <div class="variant-item">
+                    <div class="variant-target" data-tooltip="warning" data-position="top">
+                        <span class="variant-label">WARNING</span>
+                    </div>
+                    <div class="variant-spec">
+                        <span class="spec-color">#F0E040</span>
+                        <span class="spec-arrow">▲</span>
+                        <span class="spec-size">12px · 700</span>
+                    </div>
+                </div>
+                
+                <!-- Error -->
+                <div class="variant-item">
+                    <div class="variant-target" data-tooltip="error" data-position="top">
+                        <span class="variant-label">ERROR</span>
+                    </div>
+                    <div class="variant-spec">
+                        <span class="spec-color">#D62828</span>
+                        <span class="spec-arrow">▲</span>
+                        <span class="spec-size">12px · 0.5</span>
+                    </div>
+                </div>
+                
+                <!-- Rich -->
+                <div class="variant-item rich-item">
+                    <div class="variant-target" data-tooltip="rich" data-position="bottom">
+                        <span class="variant-label">RICH</span>
+                    </div>
+                    <div class="variant-spec">
+                        <span class="spec-color">220px</span>
+                        <span class="spec-arrow">▼</span>
+                        <span class="spec-size">title + body</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== TOOLTIP POSITIONS ========== -->
+        <section class="positions-section">
+            <div class="section-label">
+                <span class="label-number">03</span>
+                <span class="label-text">POSITIONS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="positions-grid">
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="top">
+                        <span class="variant-label">TOP</span>
+                    </div>
+                    <span class="position-label">top</span>
+                </div>
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="top-left">
+                        <span class="variant-label">TOP LEFT</span>
+                    </div>
+                    <span class="position-label">top-left</span>
+                </div>
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="top-right">
+                        <span class="variant-label">TOP RIGHT</span>
+                    </div>
+                    <span class="position-label">top-right</span>
+                </div>
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="bottom">
+                        <span class="variant-label">BOTTOM</span>
+                    </div>
+                    <span class="position-label">bottom</span>
+                </div>
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="bottom-left">
+                        <span class="variant-label">BOTTOM LEFT</span>
+                    </div>
+                    <span class="position-label">bottom-left</span>
+                </div>
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="bottom-right">
+                        <span class="variant-label">BOTTOM RIGHT</span>
+                    </div>
+                    <span class="position-label">bottom-right</span>
+                </div>
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="left">
+                        <span class="variant-label">LEFT</span>
+                    </div>
+                    <span class="position-label">left</span>
+                </div>
+                <div class="position-item">
+                    <div class="variant-target" data-tooltip="default" data-position="right">
+                        <span class="variant-label">RIGHT</span>
+                    </div>
+                    <span class="position-label">right</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== ARROW VARIANTS ========== -->
+        <section class="arrows-section">
+            <div class="section-label">
+                <span class="label-number">04</span>
+                <span class="label-text">ARROW VARIANTS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="arrows-grid">
+                <div class="arrow-item">
+                    <div class="variant-target" data-tooltip="default" data-position="top" data-arrow="triangle">
+                        <span class="variant-label">TRIANGLE</span>
+                    </div>
+                    <span class="arrow-label">△</span>
+                </div>
+                <div class="arrow-item">
+                    <div class="variant-target" data-tooltip="default" data-position="top" data-arrow="line-dot">
+                        <span class="variant-label">LINE + DOT</span>
+                    </div>
+                    <span class="arrow-label">•——</span>
+                </div>
+                <div class="arrow-item">
+                    <div class="variant-target" data-tooltip="default" data-position="top" data-arrow="bracket">
+                        <span class="variant-label">BRACKET</span>
+                    </div>
+                    <span class="arrow-label">⟦</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== DO'S AND DON'TS ========== -->
+        <section class="dos-donts-section">
+            <div class="section-label">
+                <span class="label-number">05</span>
+                <span class="label-text">DO'S &amp; DON'TS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="dos-donts-grid">
+                <div class="dos-item">
+                    <span class="dos-icon">✓</span>
+                    <span class="dos-text">Use tooltips for supplementary information</span>
+                </div>
+                <div class="dos-item">
+                    <span class="dos-icon">✓</span>
+                    <span class="dos-text">Keep text concise and functional</span>
+                </div>
+                <div class="dos-item">
+                    <span class="dos-icon">✓</span>
+                    <span class="dos-text">Position tooltips near the target</span>
+                </div>
+                <div class="donts-item">
+                    <span class="donts-icon">✗</span>
+                    <span class="donts-text">Don't hide critical information in tooltips</span>
+                </div>
+                <div class="donts-item">
+                    <span class="donts-icon">✗</span>
+                    <span class="donts-text">Don't use tooltips for essential actions</span>
+                </div>
+                <div class="donts-item">
+                    <span class="donts-icon">✗</span>
+                    <span class="donts-text">Don't overload with excessive content</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== FOOTER ========== -->
+        <footer>
+            <span class="footer-left">© 2026 · AYUSH KUMAR</span>
+            <span class="footer-center">SWISS FUNCTIONAL · TOOLTIP SYSTEM</span>
+            <span class="footer-right">CLASS OF 2030 · NEW DELHI</span>
+        </footer>
+    </div>
+    
+    <!-- ========== TOOLTIP ELEMENTS ========== -->
+    <!-- Default Tooltip -->
+    <div class="tooltip-container" id="tooltip-default">
+        <div class="tooltip">
+            <span class="tooltip-text">This is a default tooltip</span>
+            <span class="tooltip-arrow"></span>
+        </div>
+    </div>
+    
+    <!-- Success Tooltip -->
+    <div class="tooltip-container" id="tooltip-success">
+        <div class="tooltip tooltip-success">
+            <span class="tooltip-text">Action completed successfully</span>
+            <span class="tooltip-arrow"></span>
+        </div>
+    </div>
+    
+    <!-- Warning Tooltip -->
+    <div class="tooltip-container" id="tooltip-warning">
+        <div class="tooltip tooltip-warning">
+            <span class="tooltip-text">⚠ This action requires attention</span>
+            <span class="tooltip-arrow"></span>
+        </div>
+    </div>
+    
+    <!-- Error Tooltip -->
+    <div class="tooltip-container" id="tooltip-error">
+        <div class="tooltip tooltip-error">
+            <span class="tooltip-text">✗ Something went wrong</span>
+            <span class="tooltip-arrow"></span>
+        </div>
+    </div>
+    
+    <!-- Rich Tooltip -->
+    <div class="tooltip-container" id="tooltip-rich">
+        <div class="tooltip tooltip-rich">
+            <div class="rich-content">
+                <span class="rich-title">Advanced Settings</span>
+                <span class="rich-body">Configure advanced parameters for this component.</span>
+                <a href="#" class="rich-link">Learn more →</a>
+            </div>
+            <span class="tooltip-arrow"></span>
+        </div>
+    </div>
+    
+    <!-- Arrow Variant: Line + Dot -->
+    <div class="tooltip-container" id="tooltip-line-dot">
+        <div class="tooltip tooltip-line-dot">
+            <span class="tooltip-text">Line + Dot arrow style</span>
+            <span class="tooltip-arrow line-dot-arrow"></span>
+        </div>
+    </div>
+    
+    <!-- Arrow Variant: Bracket -->
+    <div class="tooltip-container" id="tooltip-bracket">
+        <div class="tooltip tooltip-bracket">
+            <span class="tooltip-text">Bracket arrow style</span>
+            <span class="tooltip-arrow bracket-arrow"></span>
+        </div>
+    </div>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== TOOLTIP SYSTEM ==========
+        const targets = document.querySelectorAll('[data-tooltip]');
+        const tooltips = {};
+        
+        // Store all tooltip containers
+        document.querySelectorAll('.tooltip-container').forEach(el => {
+            const id = el.id.replace('tooltip-', '');
+            tooltips[id] = el;
+        });
+        
+        let activeTooltip = null;
+        let hideTimeout = null;
+        
+        targets.forEach(target => {
+            const tooltipKey = target.dataset.tooltip;
+            const position = target.dataset.position || 'top';
+            const arrowStyle = target.dataset.arrow || 'triangle';
+            
+            // Get the tooltip element
+            const tooltipEl = tooltips[tooltipKey];
+            if (!tooltipEl) return;
+            
+            // Set arrow style
+            if (arrowStyle === 'line-dot') {
+                tooltipEl.classList.add('arrow-line-dot');
+            } else if (arrowStyle === 'bracket') {
+                tooltipEl.classList.add('arrow-bracket');
+            }
+            
+            // Position the tooltip
+            function positionTooltip() {
+                const rect = target.getBoundingClientRect();
+                const tooltipRect = tooltipEl.querySelector('.tooltip').getBoundingClientRect();
+                const tooltipWidth = tooltipRect.width || 200;
+                const tooltipHeight = tooltipRect.height || 40;
+                
+                let top, left;
+                const spacing = 12;
+                
+                switch(position) {
+                    case 'top':
+                        top = rect.top - tooltipHeight - spacing;
+                        left = rect.left + (rect.width - tooltipWidth) / 2;
+                        break;
+                    case 'top-left':
+                        top = rect.top - tooltipHeight - spacing;
+                        left = rect.left;
+                        break;
+                    case 'top-right':
+                        top = rect.top - tooltipHeight - spacing;
+                        left = rect.right - tooltipWidth;
+                        break;
+                    case 'bottom':
+                        top = rect.bottom + spacing;
+                        left = rect.left + (rect.width - tooltipWidth) / 2;
+                        break;
+                    case 'bottom-left':
+                        top = rect.bottom + spacing;
+                        left = rect.left;
+                        break;
+                    case 'bottom-right':
+                        top = rect.bottom + spacing;
+                        left = rect.right - tooltipWidth;
+                        break;
+                    case 'left':
+                        top = rect.top + (rect.height - tooltipHeight) / 2;
+                        left = rect.left - tooltipWidth - spacing;
+                        break;
+                    case 'right':
+                        top = rect.top + (rect.height - tooltipHeight) / 2;
+                        left = rect.right + spacing;
+                        break;
+                    default:
+                        top = rect.bottom + spacing;
+                        left = rect.left + (rect.width - tooltipWidth) / 2;
+                }
+                
+                // Keep tooltip in viewport
+                const padding = 10;
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                
+                if (left < padding) left = padding;
+                if (left + tooltipWidth > vw - padding) left = vw - tooltipWidth - padding;
+                if (top < padding) top = padding;
+                if (top + tooltipHeight > vh - padding) top = vh - tooltipHeight - padding;
+                
+                tooltipEl.style.top = top + 'px';
+                tooltipEl.style.left = left + 'px';
+                
+                // Set arrow position
+                const arrow = tooltipEl.querySelector('.tooltip-arrow');
+                if (arrow) {
+                    // Reset arrow position
+                    arrow.style.left = '';
+                    arrow.style.right = '';
+                    arrow.style.top = '';
+                    arrow.style.bottom = '';
+                    
+                    // Position arrow based on tooltip position relative to target
+                    const targetCenterX = rect.left + rect.width / 2;
+                    const targetCenterY = rect.top + rect.height / 2;
+                    const tooltipCenterX = left + tooltipWidth / 2;
+                    const tooltipCenterY = top + tooltipHeight / 2;
+                    
+                    const dx = targetCenterX - tooltipCenterX;
+                    const dy = targetCenterY - tooltipCenterY;
+                    
+                    // Adjust arrow position for line-dot and bracket styles
+                    if (arrowStyle === 'line-dot' || arrowStyle === 'bracket') {
+                        // Center the arrow
+                        arrow.style.left = '50%';
+                        arrow.style.transform = 'translateX(-50%)';
+                    } else {
+                        // Triangle arrow - position based on target
+                        if (position === 'top' || position === 'top-left' || position === 'top-right') {
+                            arrow.style.left = '50%';
+                            arrow.style.transform = 'translateX(-50%)';
+                        } else if (position === 'bottom' || position === 'bottom-left' || position === 'bottom-right') {
+                            arrow.style.left = '50%';
+                            arrow.style.transform = 'translateX(-50%)';
+                        } else if (position === 'left') {
+                            arrow.style.top = '50%';
+                            arrow.style.transform = 'translateY(-50%)';
+                        } else if (position === 'right') {
+                            arrow.style.top = '50%';
+                            arrow.style.transform = 'translateY(-50%)';
+                        }
+                    }
+                }
+            }
+            
+            // Show tooltip
+            function showTooltip() {
+                if (hideTimeout) {
+                    clearTimeout(hideTimeout);
+                    hideTimeout = null;
+                }
+                
+                // Hide any other active tooltip
+                if (activeTooltip && activeTooltip !== tooltipEl) {
+                    activeTooltip.classList.remove('active');
+                }
+                
+                // Position and show
+                positionTooltip();
+                tooltipEl.classList.add('active');
+                activeTooltip = tooltipEl;
+            }
+            
+            // Hide tooltip with delay
+            function hideTooltip() {
+                if (hideTimeout) {
+                    clearTimeout(hideTimeout);
+                }
+                hideTimeout = setTimeout(() => {
+                    if (tooltipEl) {
+                        tooltipEl.classList.remove('active');
+                    }
+                    if (activeTooltip === tooltipEl) {
+                        activeTooltip = null;
+                    }
+                    hideTimeout = null;
+                }, 150);
+            }
+            
+            // Hide immediately (for when clicking away)
+            function hideImmediate() {
+                if (hideTimeout) {
+                    clearTimeout(hideTimeout);
+                    hideTimeout = null;
+                }
+                if (tooltipEl) {
+                    tooltipEl.classList.remove('active');
+                }
+                if (activeTooltip === tooltipEl) {
+                    activeTooltip = null;
+                }
+            }
+            
+            // Event listeners
+            target.addEventListener('mouseenter', showTooltip);
+            target.addEventListener('mouseleave', hideTooltip);
+            target.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // Toggle tooltip on click for mobile
+                if (window.innerWidth <= 768) {
+                    if (tooltipEl.classList.contains('active')) {
+                        hideImmediate();
+                    } else {
+                        showTooltip();
+                    }
+                }
+            });
+            
+            // Tooltip hover (keep open)
+            tooltipEl.addEventListener('mouseenter', () => {
+                if (hideTimeout) {
+                    clearTimeout(hideTimeout);
+                    hideTimeout = null;
+                }
+            });
+            
+            tooltipEl.addEventListener('mouseleave', hideTooltip);
+        });
+        
+        // Close tooltips when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('[data-tooltip]') && !e.target.closest('.tooltip-container')) {
+                document.querySelectorAll('.tooltip-container.active').forEach(el => {
+                    el.classList.remove('active');
+                });
+                activeTooltip = null;
+            }
+        });
+        
+        // Re-position on resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            if (resizeTimeout) clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                document.querySelectorAll('.tooltip-container.active').forEach(el => {
+                    // Find the target that triggered this tooltip
+                    const tooltipKey = el.id.replace('tooltip-', '');
+                    const target = document.querySelector(`[data-tooltip="${tooltipKey}"]`);
+                    if (target) {
+                        // Re-trigger position
+                        const rect = target.getBoundingClientRect();
+                        const tooltipRect = el.querySelector('.tooltip').getBoundingClientRect();
+                        const tooltipWidth = tooltipRect.width || 200;
+                        const tooltipHeight = tooltipRect.height || 40;
+                        const position = target.dataset.position || 'top';
+                        const spacing = 12;
+                        
+                        let top, left;
+                        
+                        // Simple reposition (reuse logic from above)
+                        switch(position) {
+                            case 'top': top = rect.top - tooltipHeight - spacing; left = rect.left + (rect.width - tooltipWidth) / 2; break;
+                            case 'bottom': top = rect.bottom + spacing; left = rect.left + (rect.width - tooltipWidth) / 2; break;
+                            case 'left': top = rect.top + (rect.height - tooltipHeight) / 2; left = rect.left - tooltipWidth - spacing; break;
+                            case 'right': top = rect.top + (rect.height - tooltipHeight) / 2; left = rect.right + spacing; break;
+                            default: top = rect.bottom + spacing; left = rect.left + (rect.width - tooltipWidth) / 2;
+                        }
+                        
+                        el.style.top = top + 'px';
+                        el.style.left = left + 'px';
+                    }
+                });
+            }, 200);
+        });
+        
+        console.log('🔧 TOOLTIP SYSTEM ACTIVE!');
+        console.log('  Swiss Functional · Dieter Rams Inspired');
+        console.log('  Hover any button to see tooltips');
+        console.log('  5 variants · 8 positions · 3 arrow styles');
+    </script>
+</body>
+</html>

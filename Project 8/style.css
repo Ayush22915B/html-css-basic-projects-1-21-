@@ -1,0 +1,682 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: #0A0015;
+    color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ========== SCANLINES OVERLAY ========== */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.15) 2px,
+        rgba(0, 0, 0, 0.15) 4px
+    );
+}
+
+/* ========== PERSPECTIVE GRID FLOOR ========== */
+.grid-floor {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50vh;
+    background-image: 
+        linear-gradient(rgba(26, 0, 53, 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26, 0, 53, 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(500px) rotateX(60deg);
+    transform-origin: bottom center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========== LOADER CONTAINER ========== */
+.loader-container {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== GLITCH TITLE ========== */
+.glitch-title {
+    font-size: 3rem;
+    color: #FF2D78;
+    text-shadow: 
+        2px 0 #00F5FF,
+        -2px 0 #7B2FFF,
+        0 0 40px rgba(255, 45, 120, 0.3);
+    margin-bottom: 2rem;
+    animation: glitch 3s ease-in-out infinite;
+    letter-spacing: 4px;
+}
+
+@keyframes glitch {
+    0%, 100% {
+        transform: translate(0);
+        text-shadow: 2px 0 #00F5FF, -2px 0 #7B2FFF;
+    }
+    20% {
+        transform: translate(-2px, 2px);
+        text-shadow: -2px 0 #00F5FF, 2px 0 #7B2FFF;
+    }
+    40% {
+        transform: translate(2px, -2px);
+        text-shadow: 2px 0 #00F5FF, -2px 0 #7B2FFF;
+    }
+    60% {
+        transform: translate(-1px, 1px);
+        text-shadow: -1px 0 #00F5FF, 1px 0 #7B2FFF;
+    }
+    80% {
+        transform: translate(1px, -1px);
+        text-shadow: 1px 0 #00F5FF, -1px 0 #7B2FFF;
+    }
+}
+
+/* ========== SPINNER SELECTOR ========== */
+.spinner-selector {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.spinner-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: #606080;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.spinner-btn:hover {
+    color: #00F5FF;
+    border-color: rgba(0, 245, 255, 0.2);
+}
+
+.spinner-btn.active {
+    color: #FF2D78;
+    border-color: #FF2D78;
+    box-shadow: 0 0 20px rgba(255, 45, 120, 0.1);
+}
+
+/* ========== SPINNER STAGE ========== */
+.spinner-stage {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.spinner-container {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.spinner-container.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========== SPINNER 1: NEON RING STACK ========== */
+.neon-rings {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid transparent;
+}
+
+.ring-1 {
+    border-color: #FF2D78 transparent;
+    animation: spin 1.2s linear infinite;
+    box-shadow: 0 0 20px #FF2D78;
+}
+
+.ring-2 {
+    width: 80%;
+    height: 80%;
+    top: 10%;
+    left: 10%;
+    border-color: #7B2FFF transparent;
+    animation: spin 0.8s linear infinite reverse;
+    box-shadow: 0 0 20px #7B2FFF;
+}
+
+.ring-3 {
+    width: 60%;
+    height: 60%;
+    top: 20%;
+    left: 20%;
+    border-color: #00F5FF transparent;
+    animation: spin 2s linear infinite;
+    box-shadow: 0 0 20px #00F5FF;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========== SPINNER 2: PACMAN ARCADE ========== */
+.pacman-container {
+    position: relative;
+    width: 200px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.pacman {
+    width: 50px;
+    height: 50px;
+    background: #FFD700;
+    border-radius: 50%;
+    animation: chomp 0.3s ease infinite;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes chomp {
+    0%, 100% {
+        border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    }
+    50% {
+        border-radius: 50% 50% 0 50% / 50% 50% 0 50%;
+    }
+}
+
+.pac-dot {
+    width: 12px;
+    height: 12px;
+    background: #FF2D78;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 15px rgba(255, 45, 120, 0.3);
+    animation: dotMove 1.5s linear infinite;
+}
+
+.pac-dot.dot-1 { left: 70px; animation-delay: 0s; }
+.pac-dot.dot-2 { left: 95px; animation-delay: 0.15s; }
+.pac-dot.dot-3 { left: 120px; animation-delay: 0.3s; }
+.pac-dot.dot-4 { left: 145px; animation-delay: 0.45s; }
+.pac-dot.dot-5 { left: 170px; animation-delay: 0.6s; }
+
+@keyframes dotMove {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.2;
+        transform: scale(0.5);
+    }
+}
+
+/* ========== SPINNER 3: PIXEL GRID ========== */
+.pixel-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pixel-row {
+    display: flex;
+    gap: 6px;
+}
+
+.cell {
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    animation: pixelFlash 0.9s steps(1) infinite;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes pixelFlash {
+    0%, 100% {
+        background: rgba(255, 45, 120, 0.03);
+        border-color: rgba(255, 45, 120, 0.05);
+    }
+    50% {
+        background: #FF2D78;
+        border-color: #FF2D78;
+        box-shadow: 0 0 20px rgba(255, 45, 120, 0.3);
+    }
+}
+
+/* ========== SPINNER 4: DNA DOUBLE HELIX ========== */
+.dna-container {
+    position: relative;
+    width: 120px;
+    height: 180px;
+}
+
+.dna-strand {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: dnaTwist 2s ease-in-out infinite;
+}
+
+.strand-1 {
+    left: 10px;
+    animation-delay: 0s;
+}
+
+.strand-2 {
+    right: 10px;
+    animation-delay: -0.5s;
+}
+
+.dna-bead {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: block;
+}
+
+.strand-1 .dna-bead {
+    background: #FF2D78;
+    box-shadow: 0 0 15px rgba(255, 45, 120, 0.3);
+}
+
+.strand-2 .dna-bead {
+    background: #00F5FF;
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+}
+
+.strand-1 .dna-bead:nth-child(even) {
+    background: #7B2FFF;
+    box-shadow: 0 0 15px rgba(123, 47, 255, 0.3);
+}
+
+.strand-2 .dna-bead:nth-child(odd) {
+    background: #FF2D78;
+    box-shadow: 0 0 15px rgba(255, 45, 120, 0.3);
+}
+
+@keyframes dnaTwist {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotateX(20deg);
+    }
+}
+
+/* ========== SPINNER 5: MORPHING SHAPE ========== */
+.morphing-shape {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #FF2D78, #7B2FFF);
+    box-shadow: 0 0 40px rgba(255, 45, 120, 0.3);
+    animation: morph 3s ease-in-out infinite;
+}
+
+@keyframes morph {
+    0%, 100% {
+        border-radius: 0%;
+        transform: rotate(0deg) scale(1);
+    }
+    33% {
+        border-radius: 50%;
+        transform: rotate(120deg) scale(1.1);
+    }
+    66% {
+        border-radius: 0%;
+        transform: rotate(240deg) scale(0.9);
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+}
+
+/* ========== SPINNER 6: GLITCH SPINNER ========== */
+.glitch-spinner {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.glitch-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    animation: glitchSpin 1.5s linear infinite;
+}
+
+.glitch-red {
+    border-color: #FF2D78 transparent;
+    animation-delay: 0s;
+    box-shadow: 0 0 20px rgba(255, 45, 120, 0.3);
+}
+
+.glitch-green {
+    border-color: #00F5FF transparent;
+    animation-delay: 0.1s;
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    width: 110%;
+    height: 110%;
+    top: -5%;
+    left: -5%;
+}
+
+.glitch-blue {
+    border-color: #7B2FFF transparent;
+    animation-delay: 0.2s;
+    box-shadow: 0 0 20px rgba(123, 47, 255, 0.3);
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+}
+
+@keyframes glitchSpin {
+    0% {
+        transform: rotate(0deg) translateX(0);
+    }
+    25% {
+        transform: rotate(90deg) translateX(5px);
+    }
+    50% {
+        transform: rotate(180deg) translateX(-5px);
+    }
+    75% {
+        transform: rotate(270deg) translateX(5px);
+    }
+    100% {
+        transform: rotate(360deg) translateX(0);
+    }
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF2D78, #7B2FFF, #00F5FF);
+    transition: width 0.2s ease;
+    box-shadow: 0 0 30px rgba(255, 45, 120, 0.2);
+}
+
+.progress-text {
+    font-size: 0.7rem;
+    color: #8080A0;
+    margin-top: 0.5rem;
+    letter-spacing: 2px;
+}
+
+/* ========== STATUS TEXT ========== */
+.status-text {
+    font-size: 0.6rem;
+    color: #00F5FF;
+    letter-spacing: 2px;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ========== FOOTER ========== */
+footer {
+    max-width: 900px;
+    width: 100%;
+    margin-top: 3rem;
+    padding: 1.5rem 0 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+    color: #404060;
+    font-size: 0.6rem;
+    font-family: 'Press Start 2P', monospace;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-tag {
+    font-size: 0.5rem;
+    margin-top: 0.3rem;
+    color: #2A2A40;
+    letter-spacing: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .glitch-title {
+        font-size: 2rem;
+    }
+
+    .spinner-btn {
+        font-size: 0.5rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .spinner-stage {
+        height: 160px;
+    }
+
+    .neon-rings {
+        width: 90px;
+        height: 90px;
+    }
+
+    .pacman-container {
+        width: 160px;
+        height: 50px;
+    }
+
+    .pacman {
+        width: 40px;
+        height: 40px;
+    }
+
+    .pac-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .pac-dot.dot-1 { left: 55px; }
+    .pac-dot.dot-2 { left: 75px; }
+    .pac-dot.dot-3 { left: 95px; }
+    .pac-dot.dot-4 { left: 115px; }
+    .pac-dot.dot-5 { left: 135px; }
+
+    .cell {
+        width: 16px;
+        height: 16px;
+    }
+
+    .dna-container {
+        width: 90px;
+        height: 140px;
+    }
+
+    .dna-bead {
+        width: 12px;
+        height: 12px;
+    }
+
+    .morphing-shape {
+        width: 60px;
+        height: 60px;
+    }
+
+    .glitch-spinner {
+        width: 80px;
+        height: 80px;
+    }
+
+    .grid-floor {
+        height: 30vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .glitch-title {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    .spinner-selector {
+        gap: 0.3rem;
+    }
+
+    .spinner-btn {
+        font-size: 0.4rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .spinner-stage {
+        height: 140px;
+    }
+
+    .neon-rings {
+        width: 70px;
+        height: 70px;
+    }
+
+    .ring {
+        border-width: 3px;
+    }
+
+    .pacman-container {
+        width: 130px;
+        height: 40px;
+    }
+
+    .pacman {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pac-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .pac-dot.dot-1 { left: 45px; }
+    .pac-dot.dot-2 { left: 60px; }
+    .pac-dot.dot-3 { left: 75px; }
+    .pac-dot.dot-4 { left: 90px; }
+    .pac-dot.dot-5 { left: 105px; }
+
+    .cell {
+        width: 12px;
+        height: 12px;
+    }
+
+    .dna-container {
+        width: 70px;
+        height: 110px;
+    }
+
+    .dna-bead {
+        width: 10px;
+        height: 10px;
+    }
+
+    .morphing-shape {
+        width: 50px;
+        height: 50px;
+    }
+
+    .glitch-spinner {
+        width: 60px;
+        height: 60px;
+    }
+
+    .progress-text {
+        font-size: 0.5rem;
+    }
+
+    .status-text {
+        font-size: 0.5rem;
+    }
+}

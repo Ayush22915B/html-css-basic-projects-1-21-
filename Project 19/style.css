@@ -1,0 +1,882 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Neue', cursive;
+    background: #FFEAA7;
+    color: #2D3436;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ========== BEN-DAY DOTS BACKGROUND ========== */
+.dot-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, #2D3436 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+    opacity: 0.06;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 234, 167, 0.85);
+    padding: 2rem 3rem;
+    border: 4px solid #2D3436;
+    box-shadow: 8px 8px 0px #2D3436;
+}
+
+/* ========== HEADER ========== */
+header {
+    padding-bottom: 1.5rem;
+    border-bottom: 4px solid #2D3436;
+    margin-bottom: 2.5rem;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.header-pow,
+.header-zap {
+    font-family: 'Bangers', cursive;
+    font-size: 3.5rem;
+    color: #D63031;
+    text-shadow: 
+        4px 4px 0 #2D3436,
+        0 0 20px rgba(214, 48, 49, 0.1);
+    transform: rotate(-3deg);
+    animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header-zap {
+    transform: rotate(5deg);
+    color: #0984E3;
+    animation-delay: 0.2s;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0) rotate(-10deg);
+    }
+    70% {
+        transform: scale(1.2) rotate(3deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+.header-content h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    color: #2D3436;
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 0 rgba(45, 52, 54, 0.1);
+}
+
+.header-line {
+    height: 4px;
+    background: #2D3436;
+    margin: 0.5rem auto;
+    width: 60%;
+}
+
+.header-sub {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #2D3436;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ========== SECTION LABEL ========== */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 3px solid #2D3436;
+    margin-bottom: 1.5rem;
+}
+
+.label-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    color: #D63031;
+    letter-spacing: 1px;
+    min-width: 30px;
+}
+
+.label-text {
+    font-family: 'Bangers', cursive;
+    font-size: 0.9rem;
+    color: #2D3436;
+    letter-spacing: 2px;
+}
+
+.label-line {
+    flex: 1;
+    height: 2px;
+    background: #2D3436;
+    opacity: 0.2;
+}
+
+/* ========== BADGES SECTION ========== */
+.badges-section {
+    margin-bottom: 2.5rem;
+}
+
+.badges-container {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid #2D3436;
+    box-shadow: 6px 6px 0px #2D3436;
+}
+
+.badge-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.badge-icon {
+    position: relative;
+    font-size: 2.5rem;
+    color: #2D3436;
+    padding: 0.5rem;
+    border: 3px solid #2D3436;
+    background: #FFFFFF;
+    box-shadow: 4px 4px 0px #2D3436;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-icon i {
+    font-size: 2rem;
+}
+
+/* Base Badge */
+.badge {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #D63031;
+    border: 3px solid #2D3436;
+    padding: 0.1rem 0.5rem;
+    min-width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 2px 2px 0px #2D3436;
+    line-height: 1;
+}
+
+/* Count badge pulse */
+.badge-count {
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(214, 48, 49, 0.4);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 8px rgba(214, 48, 49, 0);
+    }
+}
+
+.badge-plus {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.3rem;
+}
+
+/* NEW badge */
+.badge-new {
+    background: #D63031;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    padding: 0.1rem 0.6rem;
+    transform: rotate(-5deg);
+    animation: newBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes newBounce {
+    0%, 100% {
+        transform: rotate(-5deg) translateY(0);
+    }
+    50% {
+        transform: rotate(-2deg) translateY(-4px);
+    }
+}
+
+/* LIVE badge */
+.badge-live {
+    background: #D63031;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    padding: 0.1rem 0.6rem;
+    animation: livePulse 1s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+}
+
+.badge-label {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #2D3436;
+    letter-spacing: 1px;
+}
+
+/* ========== ALERTS SECTION ========== */
+.alerts-section {
+    margin-bottom: 2.5rem;
+}
+
+.alerts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 0.5rem;
+}
+
+/* Alert Base */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: #FFFFFF;
+    border: 4px solid #2D3436;
+    box-shadow: 6px 6px 0px #2D3436;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    animation: alertSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.alert:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px #2D3436;
+}
+
+.alert.dismissing {
+    animation: alertDismiss 0.4s ease forwards;
+}
+
+@keyframes alertSlide {
+    from {
+        transform: translateX(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes alertDismiss {
+    to {
+        transform: translateX(-30px) rotate(-3deg);
+        opacity: 0;
+    }
+}
+
+/* Alert Tail (speech bubble) */
+.alert-tail {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-right: 16px solid #2D3436;
+}
+
+.alert-tail::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -14px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 14px solid #FFFFFF;
+}
+
+.alert-icon {
+    font-family: 'Bangers', cursive;
+    font-size: 2rem;
+    line-height: 1;
+    min-width: 50px;
+    text-align: center;
+}
+
+.alert-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-title {
+    font-family: 'Bangers', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.alert-message {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.75rem;
+    color: #2D3436;
+    opacity: 0.7;
+}
+
+.alert-dismiss {
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #2D3436;
+    padding: 0.2rem 0.5rem;
+    transition: all 0.2s ease;
+    opacity: 0.3;
+}
+
+.alert-dismiss:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* Alert Variants */
+.alert-success .alert-icon {
+    color: #00B894;
+}
+.alert-success .alert-title {
+    color: #00B894;
+}
+.alert-success {
+    border-left: 8px solid #00B894;
+}
+
+.alert-warning .alert-icon {
+    color: #E17055;
+}
+.alert-warning .alert-title {
+    color: #E17055;
+}
+.alert-warning {
+    border-left: 8px solid #E17055;
+}
+
+.alert-error .alert-icon {
+    color: #D63031;
+}
+.alert-error .alert-title {
+    color: #D63031;
+}
+.alert-error {
+    border-left: 8px solid #D63031;
+}
+
+.alert-info .alert-icon {
+    color: #0984E3;
+}
+.alert-info .alert-title {
+    color: #0984E3;
+}
+.alert-info {
+    border-left: 8px solid #0984E3;
+}
+
+/* ========== TOASTS SECTION ========== */
+.toasts-section {
+    margin-bottom: 1.5rem;
+}
+
+.toasts-container {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid #2D3436;
+    box-shadow: 6px 6px 0px #2D3436;
+}
+
+.toast-trigger {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    padding: 1rem 3rem;
+    background: #D63031;
+    color: #FFFFFF;
+    border: 4px solid #2D3436;
+    box-shadow: 6px 6px 0px #2D3436;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.toast-trigger:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0px #2D3436;
+}
+
+.toast-trigger:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px #2D3436;
+}
+
+.trigger-text {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+.trigger-sub {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.6rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+/* ========== TOAST CONTAINER (fixed) ========== */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 1rem;
+    background: #FFFFFF;
+    border: 4px solid #2D3436;
+    box-shadow: 6px 6px 0px #2D3436;
+    min-width: 280px;
+    max-width: 380px;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    bottom: 0;
+}
+
+.toast.active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast.dismissing {
+    animation: alertDismiss 0.4s ease forwards;
+}
+
+.toast .toast-icon {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    min-width: 35px;
+    text-align: center;
+}
+
+.toast .toast-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.toast .toast-title {
+    font-family: 'Bangers', cursive;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.toast .toast-message {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.65rem;
+    opacity: 0.7;
+}
+
+.toast .toast-dismiss {
+    font-family: 'Bangers', cursive;
+    font-size: 1rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #2D3436;
+    opacity: 0.3;
+    transition: all 0.2s ease;
+    padding: 0.1rem 0.3rem;
+}
+
+.toast .toast-dismiss:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.toast .toast-tail {
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 16px solid #2D3436;
+}
+
+.toast .toast-tail::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: -14px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 14px solid #FFFFFF;
+}
+
+/* Toast Variants */
+.toast-success .toast-icon { color: #00B894; }
+.toast-success .toast-title { color: #00B894; }
+.toast-success { border-left: 8px solid #00B894; }
+
+.toast-warning .toast-icon { color: #E17055; }
+.toast-warning .toast-title { color: #E17055; }
+.toast-warning { border-left: 8px solid #E17055; }
+
+.toast-error .toast-icon { color: #D63031; }
+.toast-error .toast-title { color: #D63031; }
+.toast-error { border-left: 8px solid #D63031; }
+
+.toast-info .toast-icon { color: #0984E3; }
+.toast-info .toast-title { color: #0984E3; }
+.toast-info { border-left: 8px solid #0984E3; }
+
+/* ========== FOOTER ========== */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    border-top: 4px solid #2D3436;
+}
+
+footer span {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: #2D3436;
+    letter-spacing: 1px;
+}
+
+.footer-center {
+    text-align: center;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 1.5rem;
+        box-shadow: 4px 4px 0px #2D3436;
+    }
+
+    .header-content {
+        gap: 0.8rem;
+    }
+
+    .header-pow,
+    .header-zap {
+        font-size: 2.5rem;
+    }
+
+    .header-content h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    .badges-container {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .badge-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+    }
+
+    .badge-icon i {
+        font-size: 1.5rem;
+    }
+
+    .badge {
+        font-size: 0.6rem;
+        min-width: 18px;
+        height: 18px;
+        top: -10px;
+        right: -10px;
+    }
+
+    .badge-new,
+    .badge-live {
+        font-size: 0.5rem;
+    }
+
+    .alert {
+        padding: 0.6rem 0.8rem;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+
+    .alert-icon {
+        font-size: 1.5rem;
+        min-width: 35px;
+    }
+
+    .alert-title {
+        font-size: 0.7rem;
+    }
+
+    .alert-message {
+        font-size: 0.65rem;
+    }
+
+    .alert-tail {
+        display: none;
+    }
+
+    .toast-trigger {
+        font-size: 1.2rem;
+        padding: 0.8rem 2rem;
+    }
+
+    .trigger-text {
+        font-size: 1.4rem;
+    }
+
+    .toast {
+        min-width: 220px;
+        max-width: 300px;
+        padding: 0.6rem 0.8rem;
+    }
+
+    .toast .toast-icon {
+        font-size: 1.2rem;
+        min-width: 28px;
+    }
+
+    .toast .toast-title {
+        font-size: 0.65rem;
+    }
+
+    .toast .toast-message {
+        font-size: 0.55rem;
+    }
+
+    .toast .toast-tail {
+        display: none;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+    }
+
+    footer span {
+        font-size: 0.45rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+        box-shadow: 2px 2px 0px #2D3436;
+    }
+
+    .header-pow,
+    .header-zap {
+        font-size: 1.8rem;
+    }
+
+    .header-content h1 {
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+    }
+
+    .badges-container {
+        gap: 0.8rem;
+        padding: 0.8rem;
+        flex-wrap: wrap;
+    }
+
+    .badge-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.4rem;
+        box-shadow: 2px 2px 0px #2D3436;
+    }
+
+    .badge-icon i {
+        font-size: 1.2rem;
+    }
+
+    .badge {
+        font-size: 0.5rem;
+        min-width: 16px;
+        height: 16px;
+        top: -8px;
+        right: -8px;
+        padding: 0.1rem 0.3rem;
+        border-width: 2px;
+    }
+
+    .badge-label {
+        font-size: 0.5rem;
+    }
+
+    .alert {
+        padding: 0.5rem 0.6rem;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        box-shadow: 3px 3px 0px #2D3436;
+        border-width: 3px;
+    }
+
+    .alert-icon {
+        font-size: 1.2rem;
+        min-width: 28px;
+    }
+
+    .alert-title {
+        font-size: 0.6rem;
+    }
+
+    .alert-message {
+        font-size: 0.55rem;
+    }
+
+    .alert-dismiss {
+        font-size: 0.9rem;
+    }
+
+    .toast-trigger {
+        font-size: 1rem;
+        padding: 0.6rem 1.5rem;
+        box-shadow: 3px 3px 0px #2D3436;
+        border-width: 3px;
+    }
+
+    .trigger-text {
+        font-size: 1.2rem;
+    }
+
+    .toast {
+        min-width: 180px;
+        max-width: 260px;
+        padding: 0.5rem 0.6rem;
+        box-shadow: 3px 3px 0px #2D3436;
+        border-width: 3px;
+    }
+
+    .toast .toast-icon {
+        font-size: 1rem;
+        min-width: 22px;
+    }
+
+    .toast .toast-title {
+        font-size: 0.55rem;
+    }
+
+    .toast .toast-message {
+        font-size: 0.5rem;
+    }
+
+    .toast-container {
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .section-label {
+        gap: 0.5rem;
+    }
+
+    .label-number {
+        font-size: 0.6rem;
+        min-width: 20px;
+    }
+
+    .label-text {
+        font-size: 0.7rem;
+    }
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 13 | 404 Arcade</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== SCANLINE OVERLAY ========== -->
+    <div class="scanline-bg"></div>
+    
+    <!-- ========== PIXEL GRID ========== -->
+    <div class="pixel-grid"></div>
+    
+    <!-- ========== PACMAN CHASING GHOST ========== -->
+    <div class="chase-container">
+        <div class="pacman-chase">C</div>
+        <div class="ghost-chase">👻</div>
+    </div>
+    
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="arcade-container">
+        <!-- ========== SCORE BOARD ========== -->
+        <div class="score-board">
+            <div class="score-item">
+                <span class="score-label">SCORE:</span>
+                <span class="score-value" id="scoreValue">000000</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">HI-SCORE:</span>
+                <span class="score-value" id="hiScoreValue">999999</span>
+            </div>
+        </div>
+        
+        <div class="divider-line"></div>
+        
+        <!-- ========== GAME OVER TITLE ========== -->
+        <div class="game-over-title">
+            <span class="game-over">G A M E</span>
+            <span class="game-over">O V E R</span>
+        </div>
+        
+        <!-- ========== 404 DISPLAY WITH GHOST ========== -->
+        <div class="error-display">
+            <div class="digit digit-4">
+                <span class="pixel-digit" data-digit="4"></span>
+            </div>
+            <div class="digit digit-0 ghost-container">
+                <span class="pixel-digit" data-digit="0"></span>
+                <div class="ghost-404">👻</div>
+                <div class="ghost-trail"></div>
+            </div>
+            <div class="digit digit-4">
+                <span class="pixel-digit" data-digit="4"></span>
+            </div>
+        </div>
+        
+        <!-- ========== SUBTEXT ========== -->
+        <div class="subtext">
+            <span class="subtext-main">PAGE NOT FOUND — YOU LOST A LIFE</span>
+            <div class="lives-display">
+                <span class="heart">❤</span>
+                <span class="heart">❤</span>
+                <span class="heart broken">☆</span>
+            </div>
+        </div>
+        
+        <!-- ========== ARCADE BUTTONS ========== -->
+        <div class="arcade-buttons">
+            <div class="button-wrapper">
+                <button class="arcade-btn coin-btn" id="coinBtn">
+                    <span class="btn-icon">🪙</span>
+                    <span class="btn-text insert-coin">INSERT COIN</span>
+                    <span class="btn-sub">TO CONTINUE</span>
+                </button>
+            </div>
+            <div class="button-wrapper">
+                <button class="arcade-btn start-btn" id="startBtn">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">PRESS START</span>
+                    <span class="btn-sub">TO GO HOME</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- ========== LOADING BAR ========== -->
+        <div class="loading-container">
+            <div class="loading-bar">
+                <div class="loading-fill" id="loadingFill"></div>
+            </div>
+            <span class="loading-text" id="loadingText">INSERT COIN TO START</span>
+        </div>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 13: 404 ARCADE</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== GAME STATE ==========
+        let gameState = {
+            score: 0,
+            isScoreRunning: true,
+            coins: 0,
+            isGameActive: false,
+            hiScore: 999999
+        };
+        
+        // ========== DOM ELEMENTS ==========
+        const scoreValue = document.getElementById('scoreValue');
+        const hiScoreValue = document.getElementById('hiScoreValue');
+        const loadingFill = document.getElementById('loadingFill');
+        const loadingText = document.getElementById('loadingText');
+        const coinBtn = document.getElementById('coinBtn');
+        const startBtn = document.getElementById('startBtn');
+        const gameOverTitle = document.querySelector('.game-over-title');
+        
+        // ========== SCORE ANIMATION ==========
+        let scoreInterval = null;
+        
+        function startScore() {
+            if (scoreInterval) clearInterval(scoreInterval);
+            gameState.isScoreRunning = true;
+            scoreInterval = setInterval(() => {
+                if (gameState.isScoreRunning) {
+                    gameState.score += Math.floor(Math.random() * 10) + 1;
+                    if (gameState.score > 999999) gameState.score = 0;
+                    scoreValue.textContent = String(gameState.score).padStart(6, '0');
+                    
+                    // Update hi-score
+                    if (gameState.score > parseInt(hiScoreValue.textContent)) {
+                        hiScoreValue.textContent = String(gameState.score).padStart(6, '0');
+                    }
+                }
+            }, 200);
+        }
+        
+        function stopScore() {
+            gameState.isScoreRunning = false;
+            if (scoreInterval) {
+                clearInterval(scoreInterval);
+                scoreInterval = null;
+            }
+        }
+        
+        function resetScore() {
+            stopScore();
+            gameState.score = 0;
+            scoreValue.textContent = '000000';
+            // Don't reset hi-score
+        }
+        
+        // ========== START SCORE ON LOAD ==========
+        startScore();
+        
+        // ========== LOADING BAR ==========
+        const loadingMessages = [
+            'INSERT COIN TO START',
+            'INSERTING COIN...',
+            'CREDIT ACCEPTED!',
+            'LOADING HOME...',
+            'RETRIEVING DATA...',
+            'REBOOTING SYSTEM...',
+            'ALMOST THERE...',
+            'HOME READY! ✓'
+        ];
+        
+        let loadingInterval = null;
+        let loadingProgress = 0;
+        
+        function resetLoadingBar() {
+            if (loadingInterval) {
+                clearInterval(loadingInterval);
+                loadingInterval = null;
+            }
+            loadingProgress = 0;
+            loadingFill.style.width = '0%';
+            loadingText.textContent = 'INSERT COIN TO START';
+            loadingText.style.color = 'rgba(255,255,255,0.2)';
+        }
+        
+        function startLoading() {
+            if (loadingInterval) {
+                clearInterval(loadingInterval);
+                loadingInterval = null;
+            }
+            loadingProgress = 0;
+            loadingFill.style.width = '0%';
+            
+            // Show coin message first
+            loadingText.textContent = '✓ CREDIT ACCEPTED!';
+            loadingText.style.color = '#00FF00';
+            loadingFill.style.background = '#00FF00';
+            
+            setTimeout(() => {
+                loadingFill.style.background = '#FFE600';
+                loadingText.style.color = 'rgba(255,255,255,0.2)';
+                
+                loadingInterval = setInterval(() => {
+                    loadingProgress += Math.random() * 2 + 0.5;
+                    if (loadingProgress > 100) {
+                        loadingProgress = 100;
+                        clearInterval(loadingInterval);
+                        loadingInterval = null;
+                        loadingText.textContent = '✓ HOME READY! PRESS START';
+                        loadingText.style.color = '#00FF00';
+                        loadingFill.style.background = '#00FF00';
+                        gameState.isGameActive = true;
+                        return;
+                    }
+                    loadingFill.style.width = loadingProgress + '%';
+                    const msgIndex = Math.floor((loadingProgress / 100) * (loadingMessages.length - 2)) + 2;
+                    const idx = Math.min(msgIndex, loadingMessages.length - 2);
+                    loadingText.textContent = loadingMessages[idx];
+                }, 80);
+            }, 500);
+        }
+        
+        // ========== COIN BUTTON ==========
+        let coinsInserted = 0;
+        
+        coinBtn.addEventListener('click', function() {
+            if (gameState.isGameActive) {
+                // Reset everything if game is active
+                resetGame();
+                return;
+            }
+            
+            coinsInserted++;
+            gameState.coins++;
+            const text = this.querySelector('.btn-text');
+            
+            if (coinsInserted < 3) {
+                text.textContent = 'INSERT COIN ' + '🪙'.repeat(coinsInserted);
+                text.classList.remove('insert-coin');
+                // Flash feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+                
+                // Update loading text
+                loadingText.textContent = `INSERT COIN ${'🪙'.repeat(coinsInserted)}`;
+                loadingText.style.color = 'rgba(255,255,255,0.3)';
+                
+            } else {
+                text.textContent = '✓ CREDIT ADDED!';
+                text.style.color = '#00FF00';
+                text.classList.remove('insert-coin');
+                this.style.background = '#00FF00';
+                this.style.color = '#000000';
+                
+                // Start loading
+                startLoading();
+                
+                setTimeout(() => {
+                    text.textContent = 'INSERT COIN';
+                    text.style.color = '#FFE600';
+                    text.classList.add('insert-coin');
+                    this.style.background = '#1A1A1A';
+                    this.style.color = '#FFE600';
+                    coinsInserted = 0;
+                    gameState.coins = 0;
+                }, 3000);
+            }
+        });
+        
+        // ========== RESET GAME ==========
+        function resetGame() {
+            gameState.isGameActive = false;
+            resetLoadingBar();
+            resetScore();
+            startScore();
+            
+            // Reset button text
+            const coinText = coinBtn.querySelector('.btn-text');
+            coinText.textContent = 'INSERT COIN';
+            coinText.style.color = '#FFE600';
+            coinText.classList.add('insert-coin');
+            coinBtn.style.background = '#1A1A1A';
+            coinBtn.style.color = '#FFE600';
+            coinsInserted = 0;
+            gameState.coins = 0;
+            
+            // Reset start button
+            const startText = startBtn.querySelector('.btn-text');
+            startText.textContent = 'PRESS START';
+            startText.style.color = '#00FF00';
+            startBtn.style.background = '#1A1A1A';
+            
+            // Reset loading fill
+            loadingFill.style.background = '#FFE600';
+            
+            // Reset hi-score
+            hiScoreValue.textContent = '999999';
+            
+            // Flash effect
+            gameOverTitle.style.animation = 'none';
+            setTimeout(() => {
+                gameOverTitle.style.animation = '';
+            }, 100);
+            
+            loadingText.textContent = '✦ GAME RESET ✦';
+            loadingText.style.color = '#FFE600';
+            setTimeout(() => {
+                loadingText.textContent = 'INSERT COIN TO START';
+                loadingText.style.color = 'rgba(255,255,255,0.2)';
+            }, 1500);
+        }
+        
+        // ========== START BUTTON ==========
+        startBtn.addEventListener('click', function() {
+            if (!gameState.isGameActive) {
+                // Not ready - show message
+                loadingText.textContent = '⚠ INSERT COIN FIRST!';
+                loadingText.style.color = '#FF4136';
+                setTimeout(() => {
+                    if (!gameState.isGameActive) {
+                        loadingText.textContent = 'INSERT COIN TO START';
+                        loadingText.style.color = 'rgba(255,255,255,0.2)';
+                    }
+                }, 2000);
+                return;
+            }
+            
+            // Press start effect
+            this.style.transform = 'scale(0.9)';
+            this.style.boxShadow = '0 0 0 #000, inset 0 0 20px rgba(0, 255, 0, 0.3)';
+            
+            // Flash effect
+            const originalText = this.querySelector('.btn-text').textContent;
+            this.querySelector('.btn-text').textContent = '✦ GOING HOME ✦';
+            this.querySelector('.btn-text').style.color = '#00FF00';
+            
+            // Stop score
+            stopScore();
+            
+            // Final loading animation
+            let p = 100;
+            loadingFill.style.width = '100%';
+            loadingText.textContent = '✓ HOME READY!';
+            loadingText.style.color = '#00FF00';
+            
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = '0 4px 0 #006600, 0 8px 20px rgba(0, 255, 0, 0.1)';
+                this.querySelector('.btn-text').textContent = '✓ WELCOME HOME';
+                this.querySelector('.btn-text').style.color = '#00FF00';
+                this.style.background = '#00FF00';
+                this.style.color = '#000000';
+                
+                // Victory message
+                loadingText.textContent = '🏆 YOU FOUND YOUR WAY HOME!';
+                loadingText.style.color = '#FFE600';
+                
+                // Reset after 5 seconds
+                setTimeout(() => {
+                    resetGame();
+                    this.querySelector('.btn-text').textContent = 'PRESS START';
+                    this.querySelector('.btn-text').style.color = '#00FF00';
+                    this.style.background = '#1A1A1A';
+                    this.style.color = '#00FF00';
+                    loadingText.textContent = 'INSERT COIN TO PLAY AGAIN';
+                    loadingText.style.color = 'rgba(255,255,255,0.2)';
+                }, 4000);
+            }, 1500);
+        });
+        
+        // ========== GHOST BOBBING ANIMATION ==========
+        const ghost = document.querySelector('.ghost-404');
+        const trail = document.querySelector('.ghost-trail');
+        let trailPositions = [];
+        
+        setInterval(() => {
+            const rect = ghost.getBoundingClientRect();
+            const containerRect = ghost.parentElement.getBoundingClientRect();
+            const x = rect.left - containerRect.left + rect.width / 2;
+            const y = rect.top - containerRect.top + rect.height / 2;
+            
+            trailPositions.push({ x, y });
+            if (trailPositions.length > 8) {
+                trailPositions.shift();
+            }
+            
+            trail.innerHTML = trailPositions.map((pos, i) => {
+                const opacity = (i / trailPositions.length) * 0.3;
+                return `<span class="trail-dot" style="left:${pos.x - 8}px; top:${pos.y - 8}px; opacity:${opacity};"></span>`;
+            }).join('');
+        }, 100);
+        
+        // ========== KEYBOARD SHORTCUTS ==========
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                startBtn.click();
+            }
+            if (e.key === 'c' || e.key === 'C') {
+                coinBtn.click();
+            }
+            if (e.key === 'r' || e.key === 'R') {
+                resetGame();
+            }
+        });
+        
+        console.log('🎮 ARCADE 404 PAGE ACTIVE!');
+        console.log('  Press C to insert coin');
+        console.log('  Press ENTER or SPACE to start');
+        console.log('  Press R to reset game');
+        console.log('  Insert 3 coins to activate!');
+    </script>
+</body>
+</html>

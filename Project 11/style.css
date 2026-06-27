@@ -1,0 +1,593 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #D4200A;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ========== AGED PAPER OVERLAY ========== */
+.paper-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.15'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    opacity: 0.3;
+}
+
+/* ========== MAIN CARD ========== */
+.card {
+    position: relative;
+    max-width: 780px;
+    width: 100%;
+    background: #F2EFE4;
+    border: 6px solid #1A1A1A;
+    padding: 0.5rem;
+    box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.15);
+    z-index: 1;
+}
+
+/* Double-line inner border */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border: 2px solid #1A1A1A;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ========== CORNER TRIANGLES ========== */
+.corner-triangle {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #D4200A;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.tl {
+    top: 0;
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.tr {
+    top: 0;
+    right: 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+.bl {
+    bottom: 0;
+    left: 0;
+    clip-path: polygon(0 100%, 100% 100%, 0 0);
+}
+
+.br {
+    bottom: 0;
+    right: 0;
+    clip-path: polygon(100% 100%, 100% 0, 0 100%);
+}
+
+/* ========== DIAGONAL HATCH LINES ========== */
+.hatch-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(26, 26, 26, 0.02) 20px,
+        rgba(26, 26, 26, 0.02) 21px
+    );
+}
+
+/* ========== CARD CONTENT ========== */
+.card-content {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem 2rem 1rem;
+}
+
+/* ========== TOP STRIPE ========== */
+.top-stripe {
+    height: 6px;
+    background: #D4200A;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+/* ========== HEADER ========== */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #1A1A1A;
+    text-transform: uppercase;
+}
+
+.star-deco {
+    color: #F5C518;
+    font-size: 1rem;
+}
+
+/* ========== DIVIDER LINE ========== */
+.divider-line {
+    height: 2px;
+    background: #1A1A1A;
+    margin: 0.5rem auto 1.5rem;
+    width: 60%;
+    opacity: 0.3;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+    display: flex;
+    gap: 2rem;
+    min-height: 320px;
+    position: relative;
+}
+
+/* ========== GEOMETRIC SHAPES ========== */
+.geo-container {
+    flex: 0 0 140px;
+    position: relative;
+    overflow: hidden;
+}
+
+.geo-shape {
+    position: absolute;
+    border: 2px solid #1A1A1A;
+    opacity: 0.3;
+}
+
+.geo-1 {
+    width: 100px;
+    height: 100px;
+    background: #F5C518;
+    top: 10%;
+    left: -10px;
+    animation: constructRotate 20s linear infinite;
+}
+
+.geo-2 {
+    width: 60px;
+    height: 60px;
+    background: #D4200A;
+    bottom: 10%;
+    right: 0;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    animation: constructRotate 25s linear infinite reverse;
+}
+
+.geo-3 {
+    width: 40px;
+    height: 40px;
+    background: #1A1A1A;
+    top: 40%;
+    left: 20px;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    animation: constructRotate 15s linear infinite;
+}
+
+@keyframes constructRotate {
+    from {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+    to {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* ========== FORM CONTAINER ========== */
+.form-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ========== MAIN HEADING ========== */
+.main-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    line-height: 0.9;
+    color: #1A1A1A;
+    transform: skewX(-5deg);
+    letter-spacing: 2px;
+    margin-bottom: 0.2rem;
+}
+
+.heading-highlight {
+    color: #D4200A;
+    position: relative;
+}
+
+.heading-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #F5C518;
+    opacity: 0.5;
+}
+
+/* ========== SUB TEXT ========== */
+.sub-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #1A1A1A;
+    opacity: 0.5;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+}
+
+/* ========== FORM ========== */
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ========== INPUT ========== */
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.8rem 0.5rem 0.8rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1A1A1A;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid #1A1A1A;
+    outline: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: border-color 0.3s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #8A8A8A;
+    font-weight: 400;
+    opacity: 0.6;
+}
+
+.input-wrapper input:focus {
+    border-bottom-color: #F5C518;
+}
+
+.input-underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #F5C518;
+    transition: width 0.3s ease;
+}
+
+.input-underline.active {
+    width: 100%;
+}
+
+/* ========== SUBMIT BUTTON ========== */
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 8px;
+    color: #F5C518;
+    background: #1A1A1A;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.submit-btn:hover {
+    background: #2A2A2A;
+    transform: scale(1.01);
+}
+
+.submit-btn:active {
+    transform: scale(0.96);
+    box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.4);
+}
+
+.btn-star {
+    font-size: 0.8rem;
+}
+
+/* ========== FINE PRINT ========== */
+.fine-print {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    color: #8A8A8A;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+}
+
+/* ========== BOTTOM STRIPE ========== */
+.bottom-stripe {
+    height: 6px;
+    background: #D4200A;
+    margin-top: 1.5rem;
+    position: relative;
+}
+
+/* ========== SUCCESS STAMP ========== */
+.success-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(2) rotate(-10deg);
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.success-stamp.show {
+    animation: stampIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes stampIn {
+    0% {
+        transform: translate(-50%, -50%) scale(2) rotate(-10deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotate(-5deg);
+        opacity: 1;
+    }
+}
+
+.stamp-text {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: #D4200A;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    border: 6px solid #D4200A;
+    padding: 0.5rem 1.5rem;
+    background: rgba(242, 239, 228, 0.95);
+    transform: rotate(-5deg);
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.1);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+}
+
+.stamp-sub {
+    display: block;
+    text-align: center;
+    font-size: 2rem;
+    color: #D4200A;
+    margin-top: -0.5rem;
+    font-weight: 700;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    max-width: 780px;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem 0 0;
+    text-align: center;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-tag {
+    font-size: 0.5rem;
+    margin-top: 0.2rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .card {
+        padding: 0.3rem;
+    }
+
+    .card::before {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+    }
+
+    .card-content {
+        padding: 1rem 1.2rem 0.8rem;
+    }
+
+    .main-content {
+        flex-direction: column;
+        gap: 1rem;
+        min-height: auto;
+    }
+
+    .geo-container {
+        flex: none;
+        height: 80px;
+        overflow: hidden;
+    }
+
+    .geo-1 {
+        width: 60px;
+        height: 60px;
+        top: 0;
+        left: 10%;
+    }
+
+    .geo-2 {
+        width: 40px;
+        height: 40px;
+        bottom: 0;
+        right: 20%;
+    }
+
+    .geo-3 {
+        width: 30px;
+        height: 30px;
+        top: 20%;
+        left: 50%;
+    }
+
+    .main-heading {
+        font-size: 3rem;
+    }
+
+    .header-text {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+    }
+
+    .submit-btn {
+        font-size: 1.2rem;
+        letter-spacing: 4px;
+        padding: 0.8rem;
+    }
+
+    .stamp-text {
+        font-size: 2.5rem;
+        padding: 0.3rem 1rem;
+        border-width: 4px;
+    }
+
+    .stamp-sub {
+        font-size: 1.2rem;
+    }
+
+    .corner-triangle {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-content {
+        padding: 0.8rem 0.8rem 0.6rem;
+    }
+
+    .main-heading {
+        font-size: 2.5rem;
+    }
+
+    .header-text {
+        font-size: 0.5rem;
+        letter-spacing: 1px;
+    }
+
+    .star-deco {
+        font-size: 0.7rem;
+    }
+
+    .divider-line {
+        width: 80%;
+    }
+
+    .submit-btn {
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        padding: 0.7rem;
+    }
+
+    .submit-btn .btn-star {
+        display: none;
+    }
+
+    .input-wrapper input {
+        font-size: 0.65rem;
+        padding: 0.6rem 0.3rem 0.6rem 0;
+    }
+
+    .sub-text {
+        font-size: 0.5rem;
+        letter-spacing: 2px;
+    }
+
+    .fine-print {
+        font-size: 0.45rem;
+    }
+
+    .stamp-text {
+        font-size: 1.8rem;
+        padding: 0.2rem 0.8rem;
+        border-width: 3px;
+        letter-spacing: 4px;
+    }
+
+    .stamp-sub {
+        font-size: 1rem;
+    }
+
+    .corner-triangle {
+        width: 18px;
+        height: 18px;
+    }
+}

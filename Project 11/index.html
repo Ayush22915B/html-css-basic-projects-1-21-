@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 11 | Newsletter Signup</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== AGED PAPER OVERLAY ========== -->
+    <div class="paper-overlay"></div>
+    
+    <!-- ========== MAIN CARD ========== -->
+    <div class="card">
+        <!-- Corner Triangles -->
+        <div class="corner-triangle tl"></div>
+        <div class="corner-triangle tr"></div>
+        <div class="corner-triangle bl"></div>
+        <div class="corner-triangle br"></div>
+        
+        <!-- Diagonal Hatch Lines Background -->
+        <div class="hatch-bg"></div>
+        
+        <!-- ========== CARD CONTENT ========== -->
+        <div class="card-content">
+            <!-- Top Border Stripe -->
+            <div class="top-stripe"></div>
+            
+            <!-- Header -->
+            <div class="header">
+                <span class="star-deco">★</span>
+                <span class="header-text">JOIN THE MOVEMENT</span>
+                <span class="star-deco">★</span>
+            </div>
+            
+            <div class="divider-line"></div>
+            
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Left: Geometric Shapes -->
+                <div class="geo-container">
+                    <div class="geo-shape geo-1"></div>
+                    <div class="geo-shape geo-2"></div>
+                    <div class="geo-shape geo-3"></div>
+                </div>
+                
+                <!-- Right: Form -->
+                <div class="form-container">
+                    <h1 class="main-heading">
+                        GET THE<br />
+                        <span class="heading-highlight">DISPATCH</span>
+                    </h1>
+                    
+                    <p class="sub-text">WEEKLY UPDATES · NO SPIN · JUST TRUTH</p>
+                    
+                    <form class="signup-form" id="signupForm">
+                        <div class="input-wrapper">
+                            <input 
+                                type="email" 
+                                id="emailInput" 
+                                placeholder="YOUR EMAIL ADDRESS" 
+                                required 
+                            />
+                            <span class="input-underline"></span>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-star">★</span>
+                            SUBSCRIBE TO THE CAUSE
+                            <span class="btn-star">★</span>
+                        </button>
+                        
+                        <p class="fine-print">
+                            NO SPAM. ONLY TRUTH. UNSUBSCRIBE FREE.
+                        </p>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Bottom Border Stripe -->
+            <div class="bottom-stripe"></div>
+        </div>
+        
+        <!-- ========== SUCCESS STAMP (hidden initially) ========== -->
+        <div class="success-stamp" id="successStamp">
+            <span class="stamp-text">CONFIRMED</span>
+            <span class="stamp-sub">✓</span>
+        </div>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 11: NEWSLETTER SIGNUP</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        const form = document.getElementById('signupForm');
+        const emailInput = document.getElementById('emailInput');
+        const stamp = document.getElementById('successStamp');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (emailInput.value.trim() === '') {
+                emailInput.style.borderBottomColor = '#D4200A';
+                emailInput.style.borderBottomWidth = '3px';
+                setTimeout(() => {
+                    emailInput.style.borderBottomColor = '#1A1A1A';
+                    emailInput.style.borderBottomWidth = '3px';
+                }, 1500);
+                return;
+            }
+            
+            // Show stamp
+            stamp.classList.add('show');
+            
+            // Reset form
+            emailInput.value = '';
+            
+            // Hide stamp after 3 seconds
+            setTimeout(() => {
+                stamp.classList.remove('show');
+            }, 3000);
+            
+            // Change button text temporarily
+            const btn = form.querySelector('.submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✓ SUBSCRIBED!';
+            btn.style.background = '#1A1A1A';
+            btn.style.color = '#F5C518';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '#1A1A1A';
+                btn.style.color = '#F5C518';
+            }, 2000);
+        });
+        
+        // Input focus animation
+        emailInput.addEventListener('focus', function() {
+            this.parentElement.querySelector('.input-underline').classList.add('active');
+        });
+        
+        emailInput.addEventListener('blur', function() {
+            this.parentElement.querySelector('.input-underline').classList.remove('active');
+        });
+    </script>
+</body>
+</html>

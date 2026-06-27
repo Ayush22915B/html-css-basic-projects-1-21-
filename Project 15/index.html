@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 15 | Button Collection</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== DOT GRID BACKGROUND ========== -->
+    <div class="dot-grid"></div>
+    
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container">
+        <!-- ========== HEADER ========== -->
+        <header>
+            <div class="header-left">
+                <span class="header-number">01</span>
+                <span class="header-label">BUTTONS</span>
+            </div>
+            <div class="header-center">
+                <h1>A TYPOGRAPHIC STUDY</h1>
+                <div class="header-line"></div>
+                <p class="header-sub">15 button variations · Swiss International Style · 2026</p>
+            </div>
+            <div class="header-right">
+                <span class="header-spec">SPEC</span>
+                <span class="header-spec">v.1.0</span>
+            </div>
+        </header>
+        
+        <!-- ========== BUTTONS GRID ========== -->
+        <section class="buttons-grid">
+            
+            <!-- ===== ROW 1 — FILL VARIANTS ===== -->
+            <div class="row-label">
+                <span class="row-number">01</span>
+                <span class="row-name">FILL VARIANTS</span>
+                <span class="row-line"></span>
+            </div>
+            <div class="button-row">
+                <div class="btn-wrapper">
+                    <button class="btn btn-solid-black">SOLID BLACK</button>
+                    <span class="btn-caption">fill · #141414</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-solid-red">SOLID RED</button>
+                    <span class="btn-caption">fill · #E8281E</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-solid-blue">SOLID BLUE</button>
+                    <span class="btn-caption">fill · #003D9E</span>
+                </div>
+            </div>
+            
+            <!-- ===== ROW 2 — OUTLINE VARIANTS ===== -->
+            <div class="row-label">
+                <span class="row-number">02</span>
+                <span class="row-name">OUTLINE VARIANTS</span>
+                <span class="row-line"></span>
+            </div>
+            <div class="button-row">
+                <div class="btn-wrapper">
+                    <button class="btn btn-outline-black">OUTLINE</button>
+                    <span class="btn-caption">outline · black</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-outline-red">OUTLINE</button>
+                    <span class="btn-caption">outline · red</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-outline-blue">OUTLINE</button>
+                    <span class="btn-caption">outline · blue</span>
+                </div>
+            </div>
+            
+            <!-- ===== ROW 3 — SPECIAL EFFECTS ===== -->
+            <div class="row-label">
+                <span class="row-number">03</span>
+                <span class="row-name">SPECIAL EFFECTS</span>
+                <span class="row-line"></span>
+            </div>
+            <div class="button-row">
+                <div class="btn-wrapper">
+                    <button class="btn btn-slide">SLIDE FILL →</button>
+                    <span class="btn-caption">slide · left to right</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-wipe" data-text="← WIPE IN">← WIPE IN</button>
+                    <span class="btn-caption">wipe · right to left</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-split" data-text="SPLIT ↑↓">SPLIT ↑↓</button>
+                    <span class="btn-caption">split · top & bottom</span>
+                </div>
+            </div>
+            
+            <!-- ===== ROW 4 — ICON + TEXT ===== -->
+            <div class="row-label">
+                <span class="row-number">04</span>
+                <span class="row-name">ICON + TEXT</span>
+                <span class="row-line"></span>
+            </div>
+            <div class="button-row">
+                <div class="btn-wrapper">
+                    <button class="btn btn-icon-play"><i class="fas fa-play"></i> PLAY NOW</button>
+                    <span class="btn-caption">icon · play arrow</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-icon-download"><i class="fas fa-arrow-down"></i> DOWNLOAD</button>
+                    <span class="btn-caption">icon · download</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-icon-explore"><i class="fas fa-arrow-right"></i> EXPLORE</button>
+                    <span class="btn-caption">icon · explore</span>
+                </div>
+            </div>
+            
+            <!-- ===== ROW 5 — EXPERIMENTAL ===== -->
+            <div class="row-label">
+                <span class="row-number">05</span>
+                <span class="row-name">EXPERIMENTAL</span>
+                <span class="row-line"></span>
+            </div>
+            <div class="button-row">
+                <div class="btn-wrapper">
+                    <button class="btn btn-magnetic" id="magneticBtn">MAGNETIC</button>
+                    <span class="btn-caption">magnetic · cursor follow</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-elastic">ELASTIC</button>
+                    <span class="btn-caption">elastic · spring bounce</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-glitch">GLITCH</button>
+                    <span class="btn-caption">glitch · distortion effect</span>
+                </div>
+            </div>
+            
+            <!-- ===== ROW 6 — BORDER DRAW ===== -->
+            <div class="row-label">
+                <span class="row-number">06</span>
+                <span class="row-name">BORDER DRAW</span>
+                <span class="row-line"></span>
+            </div>
+            <div class="button-row">
+                <div class="btn-wrapper">
+                    <button class="btn btn-border-draw">DRAW BORDER</button>
+                    <span class="btn-caption">border · animates in</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-border-draw-reverse">REVERSE DRAW</button>
+                    <span class="btn-caption">border · reverse out</span>
+                </div>
+                <div class="btn-wrapper">
+                    <button class="btn btn-border-draw-center">CENTER DRAW</button>
+                    <span class="btn-caption">border · from center</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== TYPOGRAPHIC NOTES ========== -->
+        <section class="notes-section">
+            <div class="notes-header">
+                <span class="notes-number">07</span>
+                <span class="notes-label">TYPOGRAPHIC NOTES</span>
+                <span class="notes-line"></span>
+            </div>
+            <div class="notes-grid">
+                <div class="note-item">
+                    <span class="note-number">01</span>
+                    <span class="note-text">FILL VARIANTS — Solid color buttons with high contrast. Optimal for primary actions.</span>
+                </div>
+                <div class="note-item">
+                    <span class="note-number">02</span>
+                    <span class="note-text">OUTLINE VARIANTS — Transparent background with colored borders. Ideal for secondary actions.</span>
+                </div>
+                <div class="note-item">
+                    <span class="note-number">03</span>
+                    <span class="note-text">SPECIAL EFFECTS — Slide, wipe, and split reveal animations for dynamic interaction.</span>
+                </div>
+                <div class="note-item">
+                    <span class="note-number">04</span>
+                    <span class="note-text">ICON + TEXT — Combined visual and textual cues for enhanced usability and clarity.</span>
+                </div>
+                <div class="note-item">
+                    <span class="note-number">05</span>
+                    <span class="note-text">EXPERIMENTAL — Magnetic, elastic, and glitch effects push interaction boundaries.</span>
+                </div>
+                <div class="note-item">
+                    <span class="note-number">06</span>
+                    <span class="note-text">BORDER DRAW — Animated borders that draw in, reverse, or expand from the center.</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== FOOTER ========== -->
+        <footer>
+            <span class="footer-left">© 2026 · AYUSH KUMAR</span>
+            <span class="footer-center">SWISS INTERNATIONAL STYLE · BUTTON STUDY</span>
+            <span class="footer-right">CLASS OF 2030 · NEW DELHI</span>
+        </footer>
+    </div>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== MAGNETIC BUTTON ==========
+        const magneticBtn = document.getElementById('magneticBtn');
+        let magneticActive = false;
+        
+        magneticBtn.addEventListener('mouseenter', () => {
+            magneticActive = true;
+        });
+        
+        magneticBtn.addEventListener('mouseleave', () => {
+            magneticActive = false;
+            magneticBtn.style.transform = 'translate(0, 0)';
+        });
+        
+        magneticBtn.addEventListener('mousemove', (e) => {
+            if (!magneticActive) return;
+            const rect = magneticBtn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            const maxDist = 20;
+            const dist = Math.sqrt(x * x + y * y);
+            const max = rect.width / 2;
+            const factor = Math.min(dist / max, 1);
+            const moveX = (x / max) * maxDist * factor;
+            const moveY = (y / max) * maxDist * factor;
+            magneticBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+        
+        // ========== ELASTIC BUTTON ==========
+        const elasticBtns = document.querySelectorAll('.btn-elastic');
+        elasticBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                this.classList.add('elastic-pop');
+                setTimeout(() => {
+                    this.classList.remove('elastic-pop');
+                }, 300);
+            });
+        });
+        
+        // ========== GLITCH BUTTON ==========
+        const glitchBtns = document.querySelectorAll('.btn-glitch');
+        glitchBtns.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                const originalText = this.textContent;
+                const glitchChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+                let glitchText = '';
+                for (let i = 0; i < originalText.length; i++) {
+                    if (Math.random() > 0.6) {
+                        glitchText += glitchChars[Math.floor(Math.random() * glitchChars.length)];
+                    } else {
+                        glitchText += originalText[i];
+                    }
+                }
+                this.textContent = glitchText;
+                setTimeout(() => {
+                    this.textContent = originalText;
+                }, 100);
+            });
+        });
+        
+        // ========== BORDER DRAW CENTER ==========
+        const centerBtns = document.querySelectorAll('.btn-border-draw-center');
+        centerBtns.forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.setProperty('--border-width', '100%');
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.setProperty('--border-width', '0%');
+            });
+        });
+        
+        console.log('🎨 BUTTON COLLECTION ACTIVE!');
+        console.log('  15 button variations · Swiss International Style');
+        console.log('  Hover each button to see the effect');
+        console.log('  Magnetic button follows your cursor');
+    </script>
+</body>
+</html>

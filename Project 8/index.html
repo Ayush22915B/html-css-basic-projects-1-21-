@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 8 | Loading Spinners</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== SCANLINES OVERLAY ========== -->
+    <div class="scanlines"></div>
+    
+    <!-- ========== PERSPECTIVE GRID FLOOR ========== -->
+    <div class="grid-floor"></div>
+    
+    <!-- ========== MAIN LOADER CONTAINER ========== -->
+    <div class="loader-container">
+        <h1 class="glitch-title">LOADING</h1>
+        
+        <!-- ========== SPINNER SELECTOR ========== -->
+        <div class="spinner-selector">
+            <button class="spinner-btn active" data-spinner="1">✦ 1</button>
+            <button class="spinner-btn" data-spinner="2">✦ 2</button>
+            <button class="spinner-btn" data-spinner="3">✦ 3</button>
+            <button class="spinner-btn" data-spinner="4">✦ 4</button>
+            <button class="spinner-btn" data-spinner="5">✦ 5</button>
+            <button class="spinner-btn" data-spinner="6">✦ 6</button>
+        </div>
+        
+        <!-- ========== SPINNER STAGE ========== -->
+        <div class="spinner-stage">
+            <!-- Spinner 1: Neon Ring Stack -->
+            <div class="spinner-container active" id="spinner-1">
+                <div class="neon-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+            </div>
+            
+            <!-- Spinner 2: Pacman Arcade -->
+            <div class="spinner-container" id="spinner-2">
+                <div class="pacman-container">
+                    <div class="pacman"></div>
+                    <div class="pac-dot dot-1"></div>
+                    <div class="pac-dot dot-2"></div>
+                    <div class="pac-dot dot-3"></div>
+                    <div class="pac-dot dot-4"></div>
+                    <div class="pac-dot dot-5"></div>
+                </div>
+            </div>
+            
+            <!-- Spinner 3: Pixel Grid -->
+            <div class="spinner-container" id="spinner-3">
+                <div class="pixel-grid">
+                    <div class="pixel-row">
+                        <div class="cell" style="--i:0"></div>
+                        <div class="cell" style="--i:1"></div>
+                        <div class="cell" style="--i:2"></div>
+                    </div>
+                    <div class="pixel-row">
+                        <div class="cell" style="--i:3"></div>
+                        <div class="cell" style="--i:4"></div>
+                        <div class="cell" style="--i:5"></div>
+                    </div>
+                    <div class="pixel-row">
+                        <div class="cell" style="--i:6"></div>
+                        <div class="cell" style="--i:7"></div>
+                        <div class="cell" style="--i:8"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Spinner 4: DNA Double Helix -->
+            <div class="spinner-container" id="spinner-4">
+                <div class="dna-container">
+                    <div class="dna-strand strand-1">
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                    </div>
+                    <div class="dna-strand strand-2">
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                        <span class="dna-bead"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Spinner 5: Morphing Shape -->
+            <div class="spinner-container" id="spinner-5">
+                <div class="morphing-shape"></div>
+            </div>
+            
+            <!-- Spinner 6: Glitch Spinner -->
+            <div class="spinner-container" id="spinner-6">
+                <div class="glitch-spinner">
+                    <div class="glitch-ring glitch-red"></div>
+                    <div class="glitch-ring glitch-green"></div>
+                    <div class="glitch-ring glitch-blue"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========== PROGRESS BAR ========== -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+        </div>
+        
+        <!-- ========== STATUS TEXT ========== -->
+        <div class="status-text" id="statusText">✦ INITIALIZING...</div>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 8: LOADING SPINNERS</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Spinner switching
+        const buttons = document.querySelectorAll('.spinner-btn');
+        const containers = document.querySelectorAll('.spinner-container');
+        let currentSpinner = 1;
+        
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const spinnerId = this.dataset.spinner;
+                
+                // Update buttons
+                buttons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update containers
+                containers.forEach(c => c.classList.remove('active'));
+                document.getElementById(`spinner-${spinnerId}`).classList.add('active');
+                
+                currentSpinner = parseInt(spinnerId);
+                updateStatus();
+            });
+        });
+        
+        // Progress bar simulation
+        let progress = 0;
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const statusText = document.getElementById('statusText');
+        
+        const statusMessages = [
+            '✦ INITIALIZING...',
+            '✦ LOADING ASSETS...',
+            '✦ COMPILING CODE...',
+            '✦ OPTIMIZING PERFORMANCE...',
+            '✦ ALMOST DONE...',
+            '✦ READY!'
+        ];
+        
+        function updateProgress() {
+            if (progress < 100) {
+                progress += Math.random() * 3 + 1;
+                if (progress > 100) progress = 100;
+                
+                progressFill.style.width = progress + '%';
+                progressText.textContent = Math.floor(progress) + '%';
+                
+                const msgIndex = Math.floor((progress / 100) * (statusMessages.length - 1));
+                statusText.textContent = statusMessages[Math.min(msgIndex, statusMessages.length - 1)];
+                
+                setTimeout(updateProgress, 100 + Math.random() * 200);
+            } else {
+                statusText.textContent = '✦ SYSTEM READY! 🚀';
+                progressText.textContent = '100%';
+            }
+        }
+        
+        function updateStatus() {
+            const spinnerNames = [
+                'NEON RING STACK',
+                'PACMAN ARCADE',
+                'PIXEL GRID',
+                'DNA DOUBLE HELIX',
+                'MORPHING SHAPE',
+                'GLITCH SPINNER'
+            ];
+            statusText.textContent = `✦ ${spinnerNames[currentSpinner - 1]} ACTIVE`;
+        }
+        
+        // Start progress
+        setTimeout(updateProgress, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 12 | Cyberpunk Login</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== ANIMATED GRID BACKGROUND ========== -->
+    <div class="grid-bg"></div>
+    
+    <!-- ========== RAIN CONTAINER ========== -->
+    <div class="rain-container" id="rainContainer"></div>
+    
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="main-container" id="mainContainer">
+        <!-- ========== LEFT PANEL: CITY SILHOUETTE ========== -->
+        <div class="city-panel" id="cityPanel">
+            <!-- Neon Reflection Ground -->
+            <div class="ground-reflection"></div>
+            
+            <!-- City Buildings -->
+            <div class="city-buildings">
+                <div class="building b1">
+                    <div class="window-grid">
+                        <span class="window" style="--i:1"></span>
+                        <span class="window" style="--i:2"></span>
+                        <span class="window" style="--i:3"></span>
+                        <span class="window" style="--i:4"></span>
+                        <span class="window" style="--i:5"></span>
+                        <span class="window" style="--i:6"></span>
+                    </div>
+                </div>
+                <div class="building b2">
+                    <div class="window-grid">
+                        <span class="window" style="--i:7"></span>
+                        <span class="window" style="--i:8"></span>
+                        <span class="window" style="--i:9"></span>
+                        <span class="window" style="--i:10"></span>
+                    </div>
+                </div>
+                <div class="building b3">
+                    <div class="window-grid">
+                        <span class="window" style="--i:11"></span>
+                        <span class="window" style="--i:12"></span>
+                        <span class="window" style="--i:13"></span>
+                        <span class="window" style="--i:14"></span>
+                        <span class="window" style="--i:15"></span>
+                    </div>
+                </div>
+                <div class="building b4">
+                    <div class="window-grid">
+                        <span class="window" style="--i:16"></span>
+                        <span class="window" style="--i:17"></span>
+                        <span class="window" style="--i:18"></span>
+                        <span class="window" style="--i:19"></span>
+                    </div>
+                </div>
+                <div class="building b5">
+                    <div class="window-grid">
+                        <span class="window" style="--i:20"></span>
+                        <span class="window" style="--i:21"></span>
+                        <span class="window" style="--i:22"></span>
+                        <span class="window" style="--i:23"></span>
+                        <span class="window" style="--i:24"></span>
+                        <span class="window" style="--i:25"></span>
+                    </div>
+                </div>
+                <div class="building b6">
+                    <div class="window-grid">
+                        <span class="window" style="--i:26"></span>
+                        <span class="window" style="--i:27"></span>
+                        <span class="window" style="--i:28"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- City Label -->
+            <div class="city-label">NEO·TOKYO 2077</div>
+            
+            <!-- Neon Reflections on Wet Ground -->
+            <div class="reflection-pink"></div>
+            <div class="reflection-cyan"></div>
+            <div class="reflection-yellow"></div>
+        </div>
+        
+        <!-- ========== RIGHT PANEL: FORM ========== -->
+        <div class="form-panel">
+            <!-- Form Container with ASCII Border -->
+            <div class="form-container">
+                <!-- ASCII Top Border -->
+                <div class="ascii-top">╔══════════════════════════════════╗</div>
+                
+                <div class="form-content">
+                    <!-- Tab Switch: Login / Register -->
+                    <div class="tab-switch">
+                        <button class="tab-btn active" data-tab="login">LOGIN</button>
+                        <button class="tab-btn" data-tab="register">REGISTER</button>
+                    </div>
+                    
+                    <!-- Form Title -->
+                    <div class="form-title">
+                        <span class="title-neon">NIGHT_PASS</span>
+                        <span class="title-sub">v.2.0.4 · SECURE</span>
+                    </div>
+                    
+                    <!-- ===== LOGIN FORM ===== -->
+                    <form class="auth-form active" id="loginForm">
+                        <div class="input-group">
+                            <label class="input-label"><span class="label-prefix">>></span> USER_ID:</label>
+                            <input type="text" class="input-field" id="loginUsername" placeholder="ENTER USERNAME" />
+                            <div class="input-scanline"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label"><span class="label-prefix">>></span> PASS_CODE:</label>
+                            <input type="password" class="input-field" id="loginPassword" placeholder="ENTER PASSWORD" />
+                            <div class="input-scanline"></div>
+                        </div>
+                        
+                        <!-- Password Strength -->
+                        <div class="password-strength">
+                            <span class="strength-label">SECURITY:</span>
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText">LOW</span>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-icon">⚡</span>
+                            ACCESS
+                            <span class="btn-icon">⚡</span>
+                        </button>
+                        
+                        <p class="form-footer">
+                            <span class="footer-prompt">></span>
+                            NEW USER? <a href="#" class="switch-link" id="switchToRegister">REGISTER</a>
+                        </p>
+                    </form>
+                    
+                    <!-- ===== REGISTER FORM ===== -->
+                    <form class="auth-form" id="registerForm">
+                        <div class="input-group">
+                            <label class="input-label"><span class="label-prefix">>></span> NEW_USER:</label>
+                            <input type="text" class="input-field" id="regUsername" placeholder="CHOOSE USERNAME" />
+                            <div class="input-scanline"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label"><span class="label-prefix">>></span> EMAIL:</label>
+                            <input type="email" class="input-field" id="regEmail" placeholder="EMAIL ADDRESS" />
+                            <div class="input-scanline"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label"><span class="label-prefix">>></span> PASS_CODE:</label>
+                            <input type="password" class="input-field" id="regPassword" placeholder="CREATE PASSWORD" />
+                            <div class="input-scanline"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label"><span class="label-prefix">>></span> CONFIRM:</label>
+                            <input type="password" class="input-field" id="regConfirm" placeholder="CONFIRM PASSWORD" />
+                            <div class="input-scanline"></div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn register-btn">
+                            <span class="btn-icon">✦</span>
+                            CREATE ACCOUNT
+                            <span class="btn-icon">✦</span>
+                        </button>
+                        
+                        <p class="form-footer">
+                            <span class="footer-prompt">></span>
+                            ALREADY HAVE ACCESS? <a href="#" class="switch-link" id="switchToLogin">LOGIN</a>
+                        </p>
+                    </form>
+                </div>
+                
+                <!-- ASCII Bottom Border -->
+                <div class="ascii-bottom">╚══════════════════════════════════╝</div>
+                
+                <!-- ===== MESSAGE OVERLAY ===== -->
+                <div class="message-overlay" id="messageOverlay">
+                    <div class="message-content" id="messageContent">
+                        <span class="message-icon" id="messageIcon">⚠</span>
+                        <span class="message-text" id="messageText">ACCESS DENIED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 12: CYBERPUNK LOGIN</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== USER DATABASE (STORED IN MEMORY) ==========
+        // Pre-populated with default admin account
+        const users = {
+            'admin': { password: 'admin123', email: 'admin@system.com' }
+        };
+        
+        // ========== RAIN GENERATION ==========
+        const rainContainer = document.getElementById('rainContainer');
+        for (let i = 0; i < 50; i++) {
+            const drop = document.createElement('div');
+            drop.className = 'rain-drop';
+            drop.style.left = Math.random() * 100 + '%';
+            drop.style.animationDelay = Math.random() * 2 + 's';
+            drop.style.animationDuration = 0.5 + Math.random() * 0.5 + 's';
+            drop.style.height = 10 + Math.random() * 20 + 'px';
+            drop.style.opacity = 0.2 + Math.random() * 0.3;
+            rainContainer.appendChild(drop);
+        }
+        
+        // ========== TAB SWITCHING ==========
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        
+        function switchTab(tab) {
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+            
+            if (tab === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                // Clear any error messages
+                document.getElementById('loginUsername').style.borderBottomColor = '';
+                document.getElementById('loginPassword').style.borderBottomColor = '';
+            } else {
+                registerForm.classList.add('active');
+                loginForm.classList.remove('active');
+            }
+        }
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        
+        switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchTab('register');
+        });
+        
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchTab('login');
+        });
+        
+        // ========== PASSWORD STRENGTH ==========
+        const passwordInputs = document.querySelectorAll('.input-field[type="password"]');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+        
+        document.getElementById('loginPassword').addEventListener('input', function() {
+            const length = this.value.length;
+            let percent = 0;
+            let text = 'LOW';
+            let color = '#FF2079';
+            
+            if (length > 0 && length < 4) {
+                percent = 25;
+                text = 'LOW';
+                color = '#FF2079';
+            } else if (length >= 4 && length < 8) {
+                percent = 50;
+                text = 'MEDIUM';
+                color = '#FFE600';
+            } else if (length >= 8 && length < 12) {
+                percent = 75;
+                text = 'HIGH';
+                color = '#00F5FF';
+            } else if (length >= 12) {
+                percent = 100;
+                text = 'MAXIMUM';
+                color = '#00FF41';
+            }
+            
+            strengthFill.style.width = percent + '%';
+            strengthFill.style.background = color;
+            strengthText.textContent = text;
+            strengthText.style.color = color;
+        });
+        
+        // ========== MESSAGE SYSTEM ==========
+        const overlay = document.getElementById('messageOverlay');
+        const messageContent = document.getElementById('messageContent');
+        const messageIcon = document.getElementById('messageIcon');
+        const messageText = document.getElementById('messageText');
+        let messageTimeout = null;
+        
+        function showMessage(icon, text, isSuccess) {
+            // Clear any existing timeout
+            if (messageTimeout) {
+                clearTimeout(messageTimeout);
+                messageTimeout = null;
+            }
+            
+            messageIcon.textContent = icon;
+            messageText.textContent = text;
+            messageContent.className = 'message-content';
+            
+            if (isSuccess) {
+                messageContent.classList.add('success');
+                messageContent.style.borderColor = '#00FF41';
+                messageText.style.color = '#00FF41';
+            } else {
+                messageContent.classList.add('error');
+                messageContent.style.borderColor = '#FF2079';
+                messageText.style.color = '#FF2079';
+            }
+            
+            overlay.classList.add('active');
+            
+            // Glitch effect on error
+            if (!isSuccess) {
+                let glitchCount = 0;
+                const glitchInterval = setInterval(() => {
+                    if (glitchCount > 3 || !overlay.classList.contains('active')) {
+                        clearInterval(glitchInterval);
+                        return;
+                    }
+                    messageText.style.transform = 'translate(' + (Math.random() * 10 - 5) + 'px, ' + (Math.random() * 5 - 2) + 'px)';
+                    messageText.style.color = Math.random() > 0.5 ? '#FF2079' : '#00F5FF';
+                    glitchCount++;
+                    setTimeout(() => {
+                        messageText.style.transform = 'translate(0, 0)';
+                        messageText.style.color = isSuccess ? '#00FF41' : '#FF2079';
+                    }, 100);
+                }, 100);
+            }
+            
+            // Auto-hide after 3 seconds
+            messageTimeout = setTimeout(() => {
+                overlay.classList.remove('active');
+                messageTimeout = null;
+            }, 3000);
+        }
+        
+        // ========== LOGIN FORM SUBMISSION ==========
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            // Check if fields are empty
+            if (username === '' || password === '') {
+                showMessage('⚠', 'ACCESS DENIED · INVALID CREDENTIALS', false);
+                if (username === '') {
+                    document.getElementById('loginUsername').style.borderBottomColor = '#FF2079';
+                }
+                if (password === '') {
+                    document.getElementById('loginPassword').style.borderBottomColor = '#FF2079';
+                }
+                return;
+            }
+            
+            // Check if user exists in database
+            if (users[username]) {
+                // Check password
+                if (users[username].password === password) {
+                    showMessage('✓', 'ACCESS GRANTED · WELCOME ' + username.toUpperCase(), true);
+                    // Reset form
+                    this.reset();
+                    document.getElementById('loginUsername').style.borderBottomColor = '';
+                    document.getElementById('loginPassword').style.borderBottomColor = '';
+                } else {
+                    showMessage('⚠', 'ACCESS DENIED · INCORRECT PASSWORD', false);
+                    document.getElementById('loginPassword').style.borderBottomColor = '#FF2079';
+                    document.getElementById('loginPassword').value = '';
+                }
+            } else {
+                showMessage('⚠', 'ACCESS DENIED · USER NOT FOUND', false);
+                document.getElementById('loginUsername').style.borderBottomColor = '#FF2079';
+                document.getElementById('loginPassword').value = '';
+            }
+        });
+        
+        // ========== REGISTER FORM SUBMISSION ==========
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const confirm = document.getElementById('regConfirm').value.trim();
+            
+            // Check all fields filled
+            if (username === '' || email === '' || password === '' || confirm === '') {
+                showMessage('⚠', 'REGISTER FAILED · FILL ALL FIELDS', false);
+                return;
+            }
+            
+            // Check if username already exists
+            if (users[username]) {
+                showMessage('⚠', 'REGISTER FAILED · USERNAME TAKEN', false);
+                document.getElementById('regUsername').style.borderBottomColor = '#FF2079';
+                return;
+            }
+            
+            // Check if passwords match
+            if (password !== confirm) {
+                showMessage('⚠', 'REGISTER FAILED · PASSWORDS MISMATCH', false);
+                document.getElementById('regPassword').style.borderBottomColor = '#FF2079';
+                document.getElementById('regConfirm').style.borderBottomColor = '#FF2079';
+                return;
+            }
+            
+            // Check password length
+            if (password.length < 4) {
+                showMessage('⚠', 'REGISTER FAILED · PASSWORD TOO SHORT', false);
+                document.getElementById('regPassword').style.borderBottomColor = '#FF2079';
+                return;
+            }
+            
+            // Check email format (basic)
+            if (!email.includes('@') || !email.includes('.')) {
+                showMessage('⚠', 'REGISTER FAILED · INVALID EMAIL', false);
+                document.getElementById('regEmail').style.borderBottomColor = '#FF2079';
+                return;
+            }
+            
+            // ✅ ALL CHECKS PASSED — CREATE ACCOUNT
+            users[username] = {
+                password: password,
+                email: email
+            };
+            
+            showMessage('✓', 'ACCOUNT CREATED · WELCOME ' + username.toUpperCase(), true);
+            
+            // Reset form
+            this.reset();
+            document.getElementById('regUsername').style.borderBottomColor = '';
+            document.getElementById('regEmail').style.borderBottomColor = '';
+            document.getElementById('regPassword').style.borderBottomColor = '';
+            document.getElementById('regConfirm').style.borderBottomColor = '';
+            
+            // Auto-switch to login after 2 seconds
+            setTimeout(() => {
+                // Pre-fill login with username
+                document.getElementById('loginUsername').value = username;
+                switchTab('login');
+            }, 1500);
+        });
+        
+        // ========== CLEAR ERROR STYLES ON INPUT ==========
+        document.querySelectorAll('.input-field').forEach(input => {
+            input.addEventListener('input', function() {
+                this.style.borderBottomColor = '';
+            });
+        });
+        
+        // ========== MOUSE PARALLAX ==========
+        const cityPanel = document.getElementById('cityPanel');
+        const mainContainer = document.getElementById('mainContainer');
+        
+        mainContainer.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            
+            cityPanel.style.transform = `translate(${x * 15}px, ${y * 10}px)`;
+        });
+        
+        mainContainer.addEventListener('mouseleave', function() {
+            cityPanel.style.transform = 'translate(0, 0)';
+        });
+        
+        // ========== DEMO ACCOUNT INFO (displayed in console) ==========
+        console.log('🔐 Demo Accounts:');
+        console.log('  admin / admin123');
+        console.log('  Register a new account to test!');
+        console.log('  Current users:', Object.keys(users));
+    </script>
+</body>
+</html>

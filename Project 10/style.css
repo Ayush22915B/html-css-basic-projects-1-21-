@@ -1,0 +1,656 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Verdana', sans-serif;
+    background: #CCE5FF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ========== TILED BACKGROUND ========== */
+.tiled-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            rgba(0, 87, 255, 0.02) 0px,
+            rgba(0, 87, 255, 0.02) 20px,
+            rgba(0, 87, 255, 0.04) 20px,
+            rgba(0, 87, 255, 0.04) 40px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 105, 180, 0.02) 0px,
+            rgba(255, 105, 180, 0.02) 20px,
+            rgba(255, 105, 180, 0.04) 20px,
+            rgba(255, 105, 180, 0.04) 40px
+        );
+    pointer-events: none;
+}
+
+/* ========== RAINBOW SCROLLER ========== */
+.rainbow-scroller {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 100;
+    background: linear-gradient(
+        90deg,
+        #FF69B4,
+        #FF1493,
+        #9933FF,
+        #0057FF,
+        #00BFFF,
+        #32CD32,
+        #FFD700,
+        #FF69B4
+    );
+    background-size: 300% 100%;
+    animation: rainbowScroll 3s linear infinite;
+}
+
+@keyframes rainbowScroll {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+/* ========== CARD WRAPPER ========== */
+.card-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ========== CARD GLOW ========== */
+.card-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(153, 51, 255, 0.15), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(40px);
+}
+
+/* ========== MAIN CARD ========== */
+.card {
+    position: relative;
+    width: 420px;
+    background: #FFFFFF;
+    border-radius: 0px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* ========== RAINBOW BORDER ========== */
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.card-border {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: conic-gradient(
+        from var(--angle),
+        #FF69B4,
+        #9933FF,
+        #0057FF,
+        #00BFFF,
+        #32CD32,
+        #FFD700,
+        #FF69B4
+    );
+    z-index: -1;
+    border-radius: 0px;
+    animation: rotateBorder 3s linear infinite;
+}
+
+@keyframes rotateBorder {
+    to {
+        --angle: 360deg;
+    }
+}
+
+/* ========== CARD HEADER ========== */
+.card-header {
+    background: linear-gradient(90deg, #FF69B4, #9933FF, #0057FF);
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-family: 'Verdana', sans-serif;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00FF00;
+    display: inline-block;
+    animation: pulseDot 1.5s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+}
+
+.online-text {
+    font-weight: bold;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+}
+
+.glitter-text {
+    font-size: 0.8rem;
+    animation: glitter 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glitter {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+        color: #FFD700;
+    }
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6rem;
+    opacity: 0.9;
+}
+
+/* ========== CARD BODY ========== */
+.card-body {
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== AVATAR ========== */
+.avatar-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.avatar-ring {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF69B4, #9933FF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 40px rgba(153, 51, 255, 0.2);
+}
+
+.avatar-emoji {
+    font-size: 3.5rem;
+}
+
+/* Orbiting Stars */
+.orbit-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 1.2rem;
+    color: #FFD700;
+    animation: orbit 3s linear infinite;
+    z-index: 3;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.orbit-star-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 1rem;
+    color: #FFD700;
+    animation: orbit 3s linear infinite reverse;
+    z-index: 3;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes orbit {
+    from {
+        transform: rotate(0deg) translateX(65px) rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg) translateX(65px) rotate(-360deg);
+    }
+}
+
+/* ========== PROFILE NAME ========== */
+.profile-name {
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #000080;
+    margin-bottom: 0.2rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.profile-name:hover {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.profile-name:hover .star-deco {
+    display: inline-block;
+    animation: sparkle 0.4s ease infinite alternate;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8) rotate(0deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+        color: #FFD700;
+    }
+}
+
+.star-deco {
+    color: #FFD700;
+    margin: 0 0.3rem;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+/* ========== PROFILE ROLE ========== */
+.profile-role {
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.75rem;
+    color: #FF69B4;
+    font-style: italic;
+    margin-bottom: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* ========== STATS ROW ========== */
+.stats-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-family: 'Verdana', sans-serif;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.stat-icon {
+    font-size: 0.9rem;
+    color: #FF69B4;
+}
+
+.stat-number {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #000080;
+}
+
+.stat-label {
+    font-size: 0.55rem;
+    color: #8D8D8D;
+    text-transform: lowercase;
+}
+
+.stat-divider {
+    color: #CCCCCC;
+    font-size: 0.7rem;
+}
+
+/* ========== DIVIDER LINE ========== */
+.divider-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #FF69B4, #9933FF, #0057FF, transparent);
+    margin: 0.8rem 0;
+    opacity: 0.3;
+}
+
+/* ========== STATUS MESSAGE ========== */
+.status-message {
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.85rem;
+    color: #FF69B4;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+/* ========== BUTTONS ========== */
+.button-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 1rem 0 1.2rem;
+}
+
+.btn {
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 0.6rem 2rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+/* Y2K Beveled Buttons */
+.btn-follow {
+    background: linear-gradient(180deg, #FFFFFF, #E8E8E8);
+    color: #0057FF;
+    border: 1px solid #CCCCCC;
+    box-shadow: 
+        inset -1px -1px 0 #999999,
+        inset 1px 1px 0 #FFFFFF,
+        2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-follow:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 
+        inset 1px 1px 3px rgba(0, 0, 0, 0.4),
+        1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-message {
+    background: linear-gradient(180deg, #0057FF, #0033CC);
+    color: #FFFFFF;
+    border: 1px solid #0033CC;
+    box-shadow: 
+        inset -1px -1px 0 #001A66,
+        inset 1px 1px 0 #3388FF,
+        2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-message:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 
+        inset 1px 1px 3px rgba(0, 0, 0, 0.4),
+        1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ========== MARQUEE ========== */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    background: #FFF5F5;
+    border: 1px solid #FFE0E0;
+    padding: 0.3rem 0;
+    margin-top: 0.5rem;
+}
+
+.marquee {
+    white-space: nowrap;
+    animation: scroll 12s linear infinite;
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.65rem;
+    color: #FF69B4;
+    letter-spacing: 1px;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* ========== VISITOR COUNTER ========== */
+.visitor-counter {
+    margin-top: 1.5rem;
+    padding: 0.4rem 1.2rem;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 87, 255, 0.1);
+    font-family: 'Verdana', sans-serif;
+    font-size: 0.6rem;
+    color: #666666;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    backdrop-filter: blur(5px);
+}
+
+.visitor-icon {
+    font-size: 0.8rem;
+}
+
+.visitor-number {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #000080;
+    letter-spacing: 1px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    max-width: 900px;
+    width: 100%;
+    margin-top: 3rem;
+    padding: 1.5rem 0 0;
+    text-align: center;
+    border-top: 1px solid rgba(0, 87, 255, 0.1);
+    color: #666688;
+    font-size: 0.6rem;
+    font-family: 'Verdana', sans-serif;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-tag {
+    font-size: 0.5rem;
+    margin-top: 0.3rem;
+    color: #9999AA;
+    letter-spacing: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .card-glow {
+        width: 350px;
+        height: 450px;
+    }
+
+    .card-body {
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .profile-name {
+        font-size: 1.4rem;
+    }
+
+    .avatar-ring {
+        width: 80px;
+        height: 80px;
+    }
+
+    .avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .avatar-emoji {
+        font-size: 2.8rem;
+    }
+
+    @keyframes orbit {
+        from {
+            transform: rotate(0deg) translateX(55px) rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg) translateX(55px) rotate(-360deg);
+        }
+    }
+
+    .stats-row {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.55rem;
+    }
+
+    .button-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .card-header {
+        font-size: 0.6rem;
+        padding: 0.4rem 0.8rem;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+
+    .header-right {
+        font-size: 0.5rem;
+    }
+
+    .marquee {
+        font-size: 0.55rem;
+    }
+
+    .visitor-counter {
+        font-size: 0.5rem;
+        padding: 0.3rem 0.8rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        max-width: 320px;
+    }
+
+    .profile-name {
+        font-size: 1.2rem;
+    }
+
+    .avatar-ring {
+        width: 70px;
+        height: 70px;
+    }
+
+    .avatar {
+        width: 70px;
+        height: 70px;
+    }
+
+    .avatar-emoji {
+        font-size: 2.2rem;
+    }
+
+    @keyframes orbit {
+        from {
+            transform: rotate(0deg) translateX(48px) rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg) translateX(48px) rotate(-360deg);
+        }
+    }
+}

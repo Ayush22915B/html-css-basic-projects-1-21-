@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 4 | Pricing Plans</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== DECORATIVE ELEMENTS ========== -->
+    <div class="grid-overlay"></div>
+    <div class="corner-decoration corner-tl"></div>
+    <div class="corner-decoration corner-tr"></div>
+    <div class="corner-decoration corner-bl"></div>
+    <div class="corner-decoration corner-br"></div>
+    
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="header-content">
+            <div class="badge">
+                <span class="badge-bracket">[</span>
+                PRICING
+                <span class="badge-bracket">]</span>
+            </div>
+            <h1>Choose Your <span>Weapon</span></h1>
+            <div class="header-line"></div>
+            <p>No fluff. No hidden fees. Just straight-up value.</p>
+        </div>
+    </header>
+
+    <!-- ========== PRICING SECTION ========== -->
+    <section class="pricing-section">
+        <!-- Billing Toggle -->
+        <div class="pricing-toggle">
+            <span class="toggle-label active">MONTHLY</span>
+            <div class="toggle-switch">
+                <input type="checkbox" id="billingToggle" />
+                <span class="toggle-slider"></span>
+            </div>
+            <span class="toggle-label">YEARLY <span class="save-badge">-20%</span></span>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="pricing-grid">
+            <!-- Starter -->
+            <div class="pricing-card">
+                <div class="card-number">01</div>
+                <div class="card-header">
+                    <div class="plan-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Starter</h3>
+                    <p class="plan-description">Dip your toes in</p>
+                </div>
+                <div class="plan-price">
+                    <span class="currency">$</span>
+                    <span class="price" data-monthly="9" data-yearly="7.20">9</span>
+                    <span class="period">/mo</span>
+                </div>
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> 3 Projects</li>
+                    <li><span class="check">✓</span> 5GB Storage</li>
+                    <li><span class="check">✓</span> Email Support</li>
+                    <li><span class="cross">✗</span> Analytics</li>
+                    <li><span class="cross">✗</span> Custom Domain</li>
+                </ul>
+                <a href="#" class="btn-plan btn-starter">Get Started →</a>
+                <span class="plan-footnote">No credit card needed</span>
+            </div>
+
+            <!-- Pro (Popular) -->
+            <div class="pricing-card popular">
+                <div class="popular-stamp">★ POPULAR</div>
+                <div class="card-number">02</div>
+                <div class="card-header">
+                    <div class="plan-icon popular-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Pro</h3>
+                    <p class="plan-description">Go full throttle</p>
+                </div>
+                <div class="plan-price">
+                    <span class="currency">$</span>
+                    <span class="price" data-monthly="29" data-yearly="23.20">29</span>
+                    <span class="period">/mo</span>
+                </div>
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> Unlimited Projects</li>
+                    <li><span class="check">✓</span> 50GB Storage</li>
+                    <li><span class="check">✓</span> Priority Support</li>
+                    <li><span class="check">✓</span> Advanced Analytics</li>
+                    <li><span class="check">✓</span> Custom Domain</li>
+                </ul>
+                <a href="#" class="btn-plan btn-popular">Start Free Trial →</a>
+                <span class="plan-footnote">14-day free trial included</span>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="pricing-card">
+                <div class="card-number">03</div>
+                <div class="card-header">
+                    <div class="plan-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Enterprise</h3>
+                    <p class="plan-description">Dominate the game</p>
+                </div>
+                <div class="plan-price">
+                    <span class="currency">$</span>
+                    <span class="price" data-monthly="99" data-yearly="79.20">99</span>
+                    <span class="period">/mo</span>
+                </div>
+                <ul class="plan-features">
+                    <li><span class="check">✓</span> Unlimited Everything</li>
+                    <li><span class="check">✓</span> 500GB Storage</li>
+                    <li><span class="check">✓</span> 24/7 Phone Support</li>
+                    <li><span class="check">✓</span> Dedicated Manager</li>
+                    <li><span class="check">✓</span> Custom Integrations</li>
+                </ul>
+                <a href="#" class="btn-plan btn-enterprise">Contact Sales →</a>
+                <span class="plan-footnote">Custom pricing available</span>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-section">
+            <div class="trust-item">
+                <span class="trust-icon"></span>
+                <span>256-bit encryption</span>
+            </div>
+            <div class="trust-divider">|</div>
+            <div class="trust-item">
+                <span class="trust-icon"></span>
+                <span>No hidden fees</span>
+            </div>
+            <div class="trust-divider">|</div>
+            <div class="trust-item">
+                <span class="trust-icon"></span>
+                <span>Cancel anytime</span>
+            </div>
+            <div class="trust-divider">|</div>
+            <div class="trust-item">
+                <span class="trust-icon"></span>
+                <span>24/7 support</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 4: PRICING TABLE</p>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        const toggle = document.getElementById('billingToggle');
+        const prices = document.querySelectorAll('.price');
+        const toggleLabels = document.querySelectorAll('.toggle-label');
+
+        toggle.addEventListener('change', function() {
+            toggleLabels.forEach(label => label.classList.toggle('active'));
+            
+            prices.forEach(price => {
+                if (this.checked) {
+                    price.textContent = price.dataset.yearly;
+                } else {
+                    price.textContent = price.dataset.monthly;
+                }
+            });
+        });
+
+        document.querySelector('.toggle-label:first-child').classList.add('active');
+    </script>
+</body>
+</html>

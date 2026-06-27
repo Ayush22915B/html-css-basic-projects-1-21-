@@ -1,0 +1,552 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #FAFAFA;
+    color: #111111;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+}
+
+/* ========== PAPER TEXTURE ========== */
+.paper-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.03;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #EDEDEB;
+}
+
+.title-wrapper {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.title-border {
+    width: 4px;
+    background: #C1121F;
+    flex-shrink: 0;
+}
+
+.title-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.title-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: #8D8D8D;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.title-content h1 {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    color: #111111;
+}
+
+.title-roman {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #8D8D8D;
+    letter-spacing: 3px;
+    margin-top: 0.3rem;
+    font-weight: 300;
+}
+
+.title-decoration {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid #EDEDEB;
+}
+
+.kanji-mark {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 2rem;
+    color: #C1121F;
+    font-weight: 700;
+}
+
+/* ========== SECTION LABEL ========== */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.label-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #C1121F;
+    letter-spacing: 1px;
+}
+
+.label-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: #8D8D8D;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.label-line {
+    flex: 1;
+    height: 1px;
+    background: #EDEDEB;
+}
+
+/* ========== SKILL BARS SECTION ========== */
+.skill-bars-section {
+    margin-bottom: 4rem;
+}
+
+.skill-bars-container {
+    background: #FFFFFF;
+    padding: 2rem;
+    border: 1px solid #EDEDEB;
+}
+
+.skill-item {
+    padding: 0.5rem 0;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.skill-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #111111;
+}
+
+.skill-percent {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #111111;
+}
+
+.skill-track {
+    position: relative;
+    height: 6px;
+    background: #EDEDEB;
+    margin-bottom: 0.2rem;
+}
+
+.skill-fill {
+    height: 100%;
+    width: 0%;
+    background: #111111;
+    position: relative;
+    transition: none;
+    animation: fillBar 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    animation-delay: calc(var(--index) * 0.15s);
+}
+
+@keyframes fillBar {
+    from {
+        width: 0%;
+    }
+    to {
+        width: var(--percent);
+    }
+}
+
+/* Red tick mark at percentage point */
+.fill-tick {
+    position: absolute;
+    right: -2px;
+    top: -4px;
+    width: 2px;
+    height: 14px;
+    background: #C1121F;
+    display: block;
+}
+
+/* Kanji-style tick at start */
+.kanji-tick {
+    position: absolute;
+    left: -1px;
+    top: -8px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.6rem;
+    color: #8D8D8D;
+    opacity: 0.5;
+}
+
+.skill-divider {
+    height: 1px;
+    background: #EDEDEB;
+    margin: 1rem 0;
+}
+
+.skill-item:last-child .skill-divider {
+    display: none;
+}
+
+/* ========== CIRCULAR SECTION ========== */
+.circular-section {
+    margin-bottom: 4rem;
+}
+
+.circular-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    background: #FFFFFF;
+    padding: 2rem;
+    border: 1px solid #EDEDEB;
+}
+
+.circular-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.circular-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.circular-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.circle-bg {
+    fill: none;
+    stroke: #EDEDEB;
+    stroke-width: 3;
+}
+
+.circle-progress {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 3;
+    stroke-linecap: butt;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    animation: fillCircle 1.8s ease forwards;
+}
+
+@keyframes fillCircle {
+    to {
+        stroke-dashoffset: calc(283 - (283 * var(--percent) / 100));
+    }
+}
+
+/* Red dot at progress end */
+.circle-dot {
+    fill: none;
+    stroke: #C1121F;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    animation: fillCircle 1.8s ease forwards;
+}
+
+.circular-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: baseline;
+    gap: 0.1rem;
+}
+
+.circular-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #111111;
+}
+
+.circular-symbol {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8D8D8D;
+}
+
+.circular-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8D8D8D;
+    font-weight: 600;
+}
+
+/* ========== STEPPED SECTION ========== */
+.stepped-section {
+    margin-bottom: 2rem;
+}
+
+.stepped-container {
+    background: #FFFFFF;
+    padding: 2rem;
+    border: 1px solid #EDEDEB;
+}
+
+.stepped-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.step-dot {
+    font-size: 1.2rem;
+    color: #8D8D8D;
+}
+
+.step-item.completed .step-dot {
+    color: #111111;
+}
+
+.step-item.active .step-dot {
+    color: #C1121F;
+}
+
+.step-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8D8D8D;
+    font-weight: 600;
+}
+
+.step-item.completed .step-label {
+    color: #111111;
+}
+
+.step-item.active .step-label {
+    color: #C1121F;
+}
+
+.step-connector {
+    flex: 1;
+    height: 2px;
+    background: #EDEDEB;
+    margin: 0 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.step-connector.completed {
+    background: #111111;
+}
+
+.stepped-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #EDEDEB;
+    margin-top: 0.5rem;
+}
+
+.stepped-status {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    color: #8D8D8D;
+    letter-spacing: 1px;
+}
+
+.stepped-percent {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #C1121F;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    padding: 1.5rem 0 0;
+    text-align: center;
+    border-top: 1px solid #EDEDEB;
+    color: #8D8D8D;
+    font-size: 0.7rem;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-tag {
+    font-size: 0.6rem;
+    margin-top: 0.3rem;
+    color: #C0C0C0;
+    letter-spacing: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .circular-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .title-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .skill-bars-container,
+    .circular-grid,
+    .stepped-container {
+        padding: 1.5rem;
+    }
+
+    .circular-container {
+        width: 100px;
+        height: 100px;
+    }
+
+    .circular-number {
+        font-size: 1.4rem;
+    }
+
+    .stepped-track {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .step-connector {
+        display: none;
+    }
+
+    .step-item {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .title-border {
+        width: 3px;
+    }
+
+    .skill-bars-container,
+    .circular-grid,
+    .stepped-container {
+        padding: 1rem;
+    }
+
+    .circular-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .circular-container {
+        width: 80px;
+        height: 80px;
+    }
+
+    .circular-number {
+        font-size: 1.2rem;
+    }
+
+    .circular-symbol {
+        font-size: 0.6rem;
+    }
+
+    .circular-name {
+        font-size: 0.6rem;
+    }
+
+    .skill-name {
+        font-size: 0.7rem;
+    }
+
+    .skill-percent {
+        font-size: 0.75rem;
+    }
+
+    .stepped-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .stepped-status {
+        font-size: 0.6rem;
+    }
+}

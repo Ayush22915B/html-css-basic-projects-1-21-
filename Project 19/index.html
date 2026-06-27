@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 19 | Alert Badges</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== BEN-DAY DOTS BACKGROUND ========== -->
+    <div class="dot-bg"></div>
+    
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container">
+        
+        <!-- ========== HEADER ========== -->
+        <header>
+            <div class="header-content">
+                <span class="header-pow">POW!</span>
+                <h1>ALERTS &amp; NOTIFICATIONS</h1>
+                <span class="header-zap">ZAP!</span>
+            </div>
+            <div class="header-line"></div>
+            <p class="header-sub">Pop Art · Lichtenstein Style · 2026</p>
+        </header>
+        
+        <!-- ========== BADGE SIZES SECTION ========== -->
+        <section class="badges-section">
+            <div class="section-label">
+                <span class="label-number">01</span>
+                <span class="label-text">BADGE SIZES</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="badges-container">
+                <!-- Badge 1 -->
+                <div class="badge-wrapper">
+                    <div class="badge-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge badge-count">1</span>
+                    </div>
+                    <span class="badge-label">● 1</span>
+                </div>
+                
+                <!-- Badge 2 -->
+                <div class="badge-wrapper">
+                    <div class="badge-icon">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge badge-count">12</span>
+                    </div>
+                    <span class="badge-label">● 12</span>
+                </div>
+                
+                <!-- Badge 3 -->
+                <div class="badge-wrapper">
+                    <div class="badge-icon">
+                        <i class="fas fa-comment"></i>
+                        <span class="badge badge-count badge-plus">99+</span>
+                    </div>
+                    <span class="badge-label">● 99+</span>
+                </div>
+                
+                <!-- Badge 4 -->
+                <div class="badge-wrapper">
+                    <div class="badge-icon">
+                        <i class="fas fa-star"></i>
+                        <span class="badge badge-new">NEW</span>
+                    </div>
+                    <span class="badge-label">● NEW</span>
+                </div>
+                
+                <!-- Badge 5 -->
+                <div class="badge-wrapper">
+                    <div class="badge-icon">
+                        <i class="fas fa-circle"></i>
+                        <span class="badge badge-live">LIVE</span>
+                    </div>
+                    <span class="badge-label">● LIVE</span>
+                </div>
+                
+                <!-- Badge 6 -->
+                <div class="badge-wrapper">
+                    <div class="badge-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge badge-count">3</span>
+                    </div>
+                    <span class="badge-label">● 3</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== ALERT TYPES SECTION ========== -->
+        <section class="alerts-section">
+            <div class="section-label">
+                <span class="label-number">02</span>
+                <span class="label-text">ALERT TYPES</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="alerts-container">
+                <!-- Success Alert -->
+                <div class="alert alert-success">
+                    <div class="alert-icon">✓</div>
+                    <div class="alert-content">
+                        <span class="alert-title">SUCCESS</span>
+                        <span class="alert-message">Action completed successfully</span>
+                    </div>
+                    <button class="alert-dismiss">✕</button>
+                    <div class="alert-tail"></div>
+                </div>
+                
+                <!-- Warning Alert -->
+                <div class="alert alert-warning">
+                    <div class="alert-icon">⚠</div>
+                    <div class="alert-content">
+                        <span class="alert-title">WARNING</span>
+                        <span class="alert-message">Check your input before submitting</span>
+                    </div>
+                    <button class="alert-dismiss">✕</button>
+                    <div class="alert-tail"></div>
+                </div>
+                
+                <!-- Error Alert -->
+                <div class="alert alert-error">
+                    <div class="alert-icon">✕</div>
+                    <div class="alert-content">
+                        <span class="alert-title">ERROR</span>
+                        <span class="alert-message">Something went wrong — try again</span>
+                    </div>
+                    <button class="alert-dismiss">✕</button>
+                    <div class="alert-tail"></div>
+                </div>
+                
+                <!-- Info Alert -->
+                <div class="alert alert-info">
+                    <div class="alert-icon">ℹ</div>
+                    <div class="alert-content">
+                        <span class="alert-title">INFO</span>
+                        <span class="alert-message">A new update is available</span>
+                    </div>
+                    <button class="alert-dismiss">✕</button>
+                    <div class="alert-tail"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== TOAST NOTIFICATIONS SECTION ========== -->
+        <section class="toasts-section">
+            <div class="section-label">
+                <span class="label-number">03</span>
+                <span class="label-text">TOAST NOTIFICATIONS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="toasts-container">
+                <button class="toast-trigger" id="toastTrigger">
+                    <span class="trigger-text">⚡ SEND TOAST</span>
+                    <span class="trigger-sub">Click to fire a notification</span>
+                </button>
+            </div>
+        </section>
+        
+        <!-- ========== FOOTER ========== -->
+        <footer>
+            <span class="footer-left">© 2026 · AYUSH KUMAR</span>
+            <span class="footer-center">POP ART · ALERT SYSTEM</span>
+            <span class="footer-right">✦ COMIC STYLE</span>
+        </footer>
+    </div>
+    
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== TOAST SYSTEM ==========
+        const toastContainer = document.getElementById('toastContainer');
+        const toastTrigger = document.getElementById('toastTrigger');
+        
+        const toastTypes = [
+            { type: 'success', icon: '✓', title: 'SUCCESS', message: 'File uploaded successfully!' },
+            { type: 'warning', icon: '⚠', title: 'WARNING', message: 'Your session is about to expire' },
+            { type: 'error', icon: '✕', title: 'ERROR', message: 'Connection lost — reconnecting...' },
+            { type: 'info', icon: 'ℹ', title: 'INFO', message: 'New version v2.4.1 is available' }
+        ];
+        
+        let toastCount = 0;
+        let toastQueue = [];
+        let isProcessing = false;
+        
+        function createToast(type, icon, title, message) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">${icon}</div>
+                <div class="toast-content">
+                    <span class="toast-title">${title}</span>
+                    <span class="toast-message">${message}</span>
+                </div>
+                <button class="toast-dismiss">✕</button>
+                <div class="toast-tail"></div>
+            `;
+            
+            // Dismiss button
+            const dismissBtn = toast.querySelector('.toast-dismiss');
+            dismissBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dismissToast(toast);
+            });
+            
+            // Click to dismiss
+            toast.addEventListener('click', () => {
+                dismissToast(toast);
+            });
+            
+            // Auto-dismiss after 4 seconds
+            setTimeout(() => {
+                dismissToast(toast);
+            }, 4000);
+            
+            return toast;
+        }
+        
+        function dismissToast(toast) {
+            if (toast.classList.contains('dismissing')) return;
+            toast.classList.add('dismissing');
+            setTimeout(() => {
+                toast.remove();
+                isProcessing = false;
+                processQueue();
+            }, 400);
+        }
+        
+        function processQueue() {
+            if (isProcessing || toastQueue.length === 0) return;
+            
+            isProcessing = true;
+            const item = toastQueue.shift();
+            const toast = createToast(item.type, item.icon, item.title, item.message);
+            toastContainer.appendChild(toast);
+            
+            // Update position based on toast count
+            const toasts = toastContainer.querySelectorAll('.toast');
+            toasts.forEach((t, index) => {
+                t.style.bottom = (index * 80 + 10) + 'px';
+            });
+            
+            // Add slide-in animation
+            setTimeout(() => {
+                toast.classList.add('active');
+            }, 50);
+        }
+        
+        function addToast() {
+            const randomToast = toastTypes[Math.floor(Math.random() * toastTypes.length)];
+            toastQueue.push(randomToast);
+            processQueue();
+        }
+        
+        // Trigger button
+        toastTrigger.addEventListener('click', addToast);
+        
+        // Keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 't' || e.key === 'T') {
+                addToast();
+            }
+        });
+        
+        // ========== BADGE PULSE ON HOVER ==========
+        document.querySelectorAll('.badge-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('mouseenter', function() {
+                const badge = this.querySelector('.badge');
+                if (badge && badge.classList.contains('badge-count')) {
+                    badge.style.animation = 'badgePulse 0.6s ease 2';
+                    setTimeout(() => {
+                        badge.style.animation = '';
+                    }, 1300);
+                }
+            });
+        });
+        
+        // ========== ALERT DISMISS ==========
+        document.querySelectorAll('.alert-dismiss').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const alert = this.closest('.alert');
+                alert.classList.add('dismissing');
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 400);
+            });
+        });
+        
+        // ========== ALERT CLICK TO DISMISS ==========
+        document.querySelectorAll('.alert').forEach(alert => {
+            alert.addEventListener('click', function() {
+                const dismissBtn = this.querySelector('.alert-dismiss');
+                dismissBtn.click();
+            });
+        });
+        
+        console.log('💥 ALERT SYSTEM ACTIVE!');
+        console.log('  Pop Art · Lichtenstein Style');
+        console.log('  Click "SEND TOAST" or press T for toast');
+        console.log('  Click any alert to dismiss');
+        console.log('  Hover badges to see pulse effect');
+    </script>
+</body>
+</html>

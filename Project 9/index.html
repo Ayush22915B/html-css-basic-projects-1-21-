@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 9 | Progress Bars</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ========== PAPER TEXTURE ========== -->
+    <div class="paper-texture"></div>
+    
+    <!-- ========== MAIN CONTAINER ========== -->
+    <div class="container">
+        <!-- Page Title with Vertical Red Border -->
+        <div class="page-header">
+            <div class="title-wrapper">
+                <div class="title-border"></div>
+                <div class="title-content">
+                    <span class="title-sub">— SKILLS &amp; PROGRESS</span>
+                    <h1>技術の熟練度</h1>
+                    <p class="title-roman">Technical Proficiency</p>
+                </div>
+            </div>
+            <div class="title-decoration">
+                <span class="kanji-mark">技</span>
+            </div>
+        </div>
+        
+        <!-- ========== SKILL BARS SECTION ========== -->
+        <section class="skill-bars-section">
+            <div class="section-label">
+                <span class="label-number">01</span>
+                <span class="label-text">SKILL BARS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="skill-bars-container">
+                <!-- Skill 1 -->
+                <div class="skill-item" data-percent="87">
+                    <div class="skill-header">
+                        <span class="skill-name">Frontend Development</span>
+                        <span class="skill-percent">87%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" style="--percent: 87%; --index: 0;">
+                            <span class="fill-tick"></span>
+                        </div>
+                        <span class="kanji-tick">一</span>
+                    </div>
+                    <div class="skill-divider"></div>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div class="skill-item" data-percent="72">
+                    <div class="skill-header">
+                        <span class="skill-name">Machine Learning</span>
+                        <span class="skill-percent">72%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" style="--percent: 72%; --index: 1;">
+                            <span class="fill-tick"></span>
+                        </div>
+                        <span class="kanji-tick">一</span>
+                    </div>
+                    <div class="skill-divider"></div>
+                </div>
+                
+                <!-- Skill 3 -->
+                <div class="skill-item" data-percent="65">
+                    <div class="skill-header">
+                        <span class="skill-name">System Design</span>
+                        <span class="skill-percent">65%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" style="--percent: 65%; --index: 2;">
+                            <span class="fill-tick"></span>
+                        </div>
+                        <span class="kanji-tick">一</span>
+                    </div>
+                    <div class="skill-divider"></div>
+                </div>
+                
+                <!-- Skill 4 -->
+                <div class="skill-item" data-percent="90">
+                    <div class="skill-header">
+                        <span class="skill-name">Cloud Architecture</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" style="--percent: 90%; --index: 3;">
+                            <span class="fill-tick"></span>
+                        </div>
+                        <span class="kanji-tick">一</span>
+                    </div>
+                    <div class="skill-divider"></div>
+                </div>
+                
+                <!-- Skill 5 -->
+                <div class="skill-item" data-percent="55">
+                    <div class="skill-header">
+                        <span class="skill-name">DevOps &amp; CI/CD</span>
+                        <span class="skill-percent">55%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" style="--percent: 55%; --index: 4;">
+                            <span class="fill-tick"></span>
+                        </div>
+                        <span class="kanji-tick">一</span>
+                    </div>
+                    <div class="skill-divider"></div>
+                </div>
+                
+                <!-- Skill 6 -->
+                <div class="skill-item" data-percent="78">
+                    <div class="skill-header">
+                        <span class="skill-name">Database Management</span>
+                        <span class="skill-percent">78%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" style="--percent: 78%; --index: 5;">
+                            <span class="fill-tick"></span>
+                        </div>
+                        <span class="kanji-tick">一</span>
+                    </div>
+                    <div class="skill-divider"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== CIRCULAR PROGRESS SECTION ========== -->
+        <section class="circular-section">
+            <div class="section-label">
+                <span class="label-number">02</span>
+                <span class="label-text">CIRCULAR PROGRESS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="circular-grid">
+                <!-- Circular 1 -->
+                <div class="circular-item">
+                    <div class="circular-container">
+                        <svg class="circular-svg" viewBox="0 0 100 100">
+                            <circle class="circle-bg" cx="50" cy="50" r="45" />
+                            <circle class="circle-progress" cx="50" cy="50" r="45" 
+                                    style="--percent: 92;" />
+                            <circle class="circle-dot" cx="50" cy="50" r="45" 
+                                    style="--percent: 92;" />
+                        </svg>
+                        <div class="circular-label">
+                            <span class="circular-number" data-target="92">0</span>
+                            <span class="circular-symbol">%</span>
+                        </div>
+                    </div>
+                    <span class="circular-name">React</span>
+                </div>
+                
+                <!-- Circular 2 -->
+                <div class="circular-item">
+                    <div class="circular-container">
+                        <svg class="circular-svg" viewBox="0 0 100 100">
+                            <circle class="circle-bg" cx="50" cy="50" r="45" />
+                            <circle class="circle-progress" cx="50" cy="50" r="45" 
+                                    style="--percent: 78;" />
+                            <circle class="circle-dot" cx="50" cy="50" r="45" 
+                                    style="--percent: 78;" />
+                        </svg>
+                        <div class="circular-label">
+                            <span class="circular-number" data-target="78">0</span>
+                            <span class="circular-symbol">%</span>
+                        </div>
+                    </div>
+                    <span class="circular-name">Python</span>
+                </div>
+                
+                <!-- Circular 3 -->
+                <div class="circular-item">
+                    <div class="circular-container">
+                        <svg class="circular-svg" viewBox="0 0 100 100">
+                            <circle class="circle-bg" cx="50" cy="50" r="45" />
+                            <circle class="circle-progress" cx="50" cy="50" r="45" 
+                                    style="--percent: 61;" />
+                            <circle class="circle-dot" cx="50" cy="50" r="45" 
+                                    style="--percent: 61;" />
+                        </svg>
+                        <div class="circular-label">
+                            <span class="circular-number" data-target="61">0</span>
+                            <span class="circular-symbol">%</span>
+                        </div>
+                    </div>
+                    <span class="circular-name">DevOps</span>
+                </div>
+                
+                <!-- Circular 4 -->
+                <div class="circular-item">
+                    <div class="circular-container">
+                        <svg class="circular-svg" viewBox="0 0 100 100">
+                            <circle class="circle-bg" cx="50" cy="50" r="45" />
+                            <circle class="circle-progress" cx="50" cy="50" r="45" 
+                                    style="--percent: 88;" />
+                            <circle class="circle-dot" cx="50" cy="50" r="45" 
+                                    style="--percent: 88;" />
+                        </svg>
+                        <div class="circular-label">
+                            <span class="circular-number" data-target="88">0</span>
+                            <span class="circular-symbol">%</span>
+                        </div>
+                    </div>
+                    <span class="circular-name">CSS/HTML</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== STEPPED PROGRESS SECTION ========== -->
+        <section class="stepped-section">
+            <div class="section-label">
+                <span class="label-number">03</span>
+                <span class="label-text">STEPPED PROGRESS</span>
+                <span class="label-line"></span>
+            </div>
+            
+            <div class="stepped-container">
+                <div class="stepped-track">
+                    <div class="step-item completed">
+                        <span class="step-dot">●</span>
+                        <span class="step-label">Done</span>
+                    </div>
+                    <div class="step-connector completed"></div>
+                    
+                    <div class="step-item completed">
+                        <span class="step-dot">●</span>
+                        <span class="step-label">Done</span>
+                    </div>
+                    <div class="step-connector completed"></div>
+                    
+                    <div class="step-item active">
+                        <span class="step-dot">○</span>
+                        <span class="step-label">Active</span>
+                    </div>
+                    <div class="step-connector"></div>
+                    
+                    <div class="step-item">
+                        <span class="step-dot">○</span>
+                        <span class="step-label">Todo</span>
+                    </div>
+                    <div class="step-connector"></div>
+                    
+                    <div class="step-item">
+                        <span class="step-dot">○</span>
+                        <span class="step-label">Todo</span>
+                    </div>
+                </div>
+                
+                <div class="stepped-footer">
+                    <span class="stepped-status">Progress: 2 / 5 completed</span>
+                    <span class="stepped-percent">40%</span>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2026 Ayush Kumar · Class of 2030 · New Delhi, India</p>
+        <p class="footer-tag">// PROJECT 9: PROGRESS BARS</p>
+    </footer>
+    
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== SKILL BAR ANIMATION ==========
+        const skillItems = document.querySelectorAll('.skill-item');
+        
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.skill-fill');
+                    const percent = fill.style.getPropertyValue('--percent');
+                    fill.style.width = percent;
+                    
+                    // Animate percentage number
+                    const percentDisplay = entry.target.querySelector('.skill-percent');
+                    const target = parseInt(percent);
+                    let current = 0;
+                    const increment = target / 30;
+                    
+                    const counter = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(counter);
+                        }
+                        percentDisplay.textContent = Math.floor(current) + '%';
+                    }, 40);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        skillItems.forEach(item => observer.observe(item));
+        
+        // ========== CIRCULAR PROGRESS ANIMATION ==========
+        const circularItems = document.querySelectorAll('.circular-item');
+        
+        const circleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const item = entry.target;
+                    const number = item.querySelector('.circular-number');
+                    const target = parseInt(number.dataset.target);
+                    const progress = item.querySelector('.circle-progress');
+                    const dot = item.querySelector('.circle-dot');
+                    
+                    // Trigger SVG animation
+                    progress.style.strokeDashoffset = 
+                        `calc(283 - (283 * ${target} / 100))`;
+                    dot.style.strokeDashoffset = 
+                        `calc(283 - (283 * ${target} / 100))`;
+                    
+                    // Counter animation
+                    let current = 0;
+                    const increment = target / 40;
+                    
+                    const counter = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(counter);
+                        }
+                        number.textContent = Math.floor(current);
+                    }, 30);
+                    
+                    circleObserver.unobserve(item);
+                }
+            });
+        }, observerOptions);
+        
+        circularItems.forEach(item => circleObserver.observe(item));
+    </script>
+</body>
+</html>

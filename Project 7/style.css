@@ -1,0 +1,487 @@
+/* ========== RESET & BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'JetBrains Mono', monospace;
+    background: #0D0D0D;
+    color: #C8C8C8;
+    min-height: 100vh;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* ========== CRT SCANLINE EFFECT ========== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.2) 2px,
+        rgba(0, 0, 0, 0.2) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ========== TERMINAL CONTAINER ========== */
+.terminal-container {
+    max-width: 900px;
+    width: 100%;
+    background: #0D0D0D;
+    border: 1px solid #1E1E1E;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 255, 65, 0.02);
+    position: relative;
+}
+
+/* ========== TERMINAL BAR ========== */
+.terminal-bar {
+    background: #141414;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1E1E1E;
+    user-select: none;
+}
+
+.window-dots {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.red { background: #FF5F57; }
+.dot.yellow { background: #FFBD2E; }
+.dot.green { background: #28C840; }
+
+.window-title {
+    font-size: 0.8rem;
+    color: #808080;
+    letter-spacing: 1px;
+}
+
+.window-actions {
+    display: flex;
+    gap: 0.8rem;
+    color: #505050;
+    font-size: 0.8rem;
+}
+
+.action {
+    cursor: default;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.action:hover {
+    opacity: 1;
+}
+
+/* ========== TERMINAL BODY ========== */
+.terminal-body {
+    padding: 2rem;
+    background: #0D0D0D;
+}
+
+/* ========== ASCII HEADER ========== */
+.ascii-header {
+    font-size: 0.7rem;
+    line-height: 1.3;
+    color: #00FF41;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.ascii-line {
+    display: block;
+}
+
+.ascii-sub {
+    display: block;
+    margin-top: 0.5rem;
+    color: #00B4FF;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    opacity: 0.6;
+}
+
+/* ========== COMMAND PROMPT ========== */
+.command-prompt {
+    font-size: 0.9rem;
+    color: #00FF41;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.prompt-symbol {
+    color: #00FF41;
+}
+
+.prompt-text {
+    color: #C8C8C8;
+}
+
+.cursor-blink {
+    animation: blink 1s step-end infinite;
+    color: #00FF41;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ========== DIVIDER ========== */
+.divider {
+    border: none;
+    border-top: 1px solid #1E1E1E;
+    margin: 0.8rem 0;
+}
+
+/* ========== FAQ LIST ========== */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+/* ========== FAQ ITEM ========== */
+.faq-item {
+    border-left: 3px solid transparent;
+    padding: 0.2rem 0 0.2rem 0.8rem;
+    transition: all 0.3s ease;
+    opacity: 0;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Scan line on hover */
+.faq-item:hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 255, 65, 0.05);
+    animation: scanline 0.5s linear;
+    pointer-events: none;
+}
+
+@keyframes scanline {
+    0% {
+        transform: translateY(-100%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+/* Active state */
+.faq-item.active {
+    border-left: 3px solid #00FF41;
+    box-shadow: -4px 0 15px rgba(0, 255, 65, 0.15);
+    background: rgba(0, 255, 65, 0.01);
+}
+
+/* ========== FAQ QUESTION ========== */
+.faq-question {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.faq-item:hover .faq-question {
+    color: #00FF41;
+}
+
+.line-number {
+    color: #404040;
+    font-size: 0.7rem;
+    min-width: 40px;
+    user-select: none;
+}
+
+.q-prefix {
+    color: #00FF41;
+    font-weight: 600;
+}
+
+.q-label {
+    color: #00FF41;
+    font-weight: 600;
+}
+
+.q-text {
+    color: #C8C8C8;
+    flex: 1;
+}
+
+.q-arrow {
+    color: #404040;
+    transition: transform 0.3s ease;
+    font-size: 0.7rem;
+}
+
+.faq-item.active .q-arrow {
+    transform: rotate(90deg);
+    color: #00FF41;
+}
+
+/* ========== FAQ ANSWER ========== */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding-left: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+}
+
+.answer-prefix {
+    color: #00B4FF;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.answer-text {
+    color: #C8C8C8;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    flex: 1;
+}
+
+.faq-item.active .faq-answer .cursor-blink {
+    display: inline-block;
+    animation: blink 1s step-end infinite;
+    color: #00FF41;
+}
+
+.faq-answer .cursor-blink {
+    display: none;
+}
+
+/* ========== STATUS BAR ========== */
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    color: #404040;
+    padding: 0.4rem 0;
+    flex-wrap: wrap;
+}
+
+.status-text {
+    color: #00B4FF;
+    font-weight: 600;
+}
+
+.status-count {
+    color: #00FF41;
+    font-weight: 600;
+}
+
+.status-label {
+    color: #505050;
+}
+
+.status-cursor {
+    color: #00FF41;
+    animation: blink 1s step-end infinite;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    max-width: 900px;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1.5rem 0 0;
+    text-align: center;
+    border-top: 1px solid #1E1E1E;
+    color: #404040;
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+footer i {
+    color: #00FF41;
+}
+
+.footer-tag {
+    font-size: 0.65rem;
+    margin-top: 0.3rem;
+    color: #2A2A2A;
+    letter-spacing: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .terminal-body {
+        padding: 1.2rem;
+    }
+
+    .ascii-header {
+        font-size: 0.5rem;
+    }
+
+    .command-prompt {
+        font-size: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    .faq-question {
+        font-size: 0.8rem;
+        gap: 0.4rem;
+    }
+
+    .line-number {
+        min-width: 30px;
+        font-size: 0.6rem;
+    }
+
+    .q-text {
+        font-size: 0.8rem;
+        width: 100%;
+        order: 4;
+    }
+
+    .q-arrow {
+        order: 5;
+        margin-left: auto;
+    }
+
+    .answer-text {
+        font-size: 0.75rem;
+    }
+
+    .terminal-bar {
+        padding: 0.6rem 1rem;
+    }
+
+    .window-title {
+        font-size: 0.65rem;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .window-actions {
+        font-size: 0.65rem;
+    }
+
+    .status-bar {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .terminal-body {
+        padding: 0.8rem;
+    }
+
+    .ascii-header {
+        font-size: 0.4rem;
+        line-height: 1.2;
+    }
+
+    .ascii-sub {
+        font-size: 0.5rem;
+    }
+
+    .command-prompt {
+        font-size: 0.65rem;
+    }
+
+    .faq-question {
+        font-size: 0.7rem;
+        padding: 0.4rem 0;
+        gap: 0.3rem;
+    }
+
+    .line-number {
+        min-width: 25px;
+        font-size: 0.5rem;
+    }
+
+    .q-label {
+        font-size: 0.65rem;
+    }
+
+    .q-text {
+        font-size: 0.7rem;
+    }
+
+    .answer-text {
+        font-size: 0.65rem;
+        line-height: 1.6;
+    }
+
+    .answer-prefix {
+        font-size: 0.65rem;
+    }
+
+    .terminal-bar {
+        padding: 0.4rem 0.8rem;
+    }
+
+    .window-title {
+        font-size: 0.5rem;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .status-bar {
+        font-size: 0.55rem;
+        gap: 0.3rem;
+    }
+
+    .faq-item {
+        padding: 0.1rem 0 0.1rem 0.4rem;
+    }
+}
